@@ -3,7 +3,7 @@
 session_start();
 
 if(isset($_SESSION["user"])){
-    if(($_SESSION["user"])=="" or $_SESSION['usertype']!='p'){ // Vérifie que c’est bien un patient
+    if(($_SESSION["user"])=="" or $_SESSION['usertype']!='p'){ // Vérifie que c'est bien un patient
         header("location: ../login.php");
         exit();
     }else{
@@ -36,17 +36,78 @@ $schedulerow_count = $database->query("select * from schedule where scheduledate
 
 // Pour la liste de recherche des médecins
 $list11 = $database->query("select docname,docemail from doctor;");
+
+// Fetch notifications for the patient - FIXED QUERY
+$notifications = array();
+$unread_count = 0;
+
+// First check if notifications table exists
+$table_check = $database->query("SHOW TABLES LIKE 'notifications'");
+if($table_check && $table_check->num_rows > 0) {
+    // Table exists, proceed with notification queries
+    $notification_query = $database->query("
+        SELECT * FROM notifications 
+        WHERE (user_id = '$userid' AND user_type = 'patient') OR user_type = 'all'
+        ORDER BY created_at DESC 
+        LIMIT 10
+    ");
+    
+    if($notification_query && $notification_query->num_rows > 0) {
+        while($row = $notification_query->fetch_assoc()) {
+            $notifications[] = $row;
+        }
+    }
+    
+    $unread_query = $database->query("
+        SELECT COUNT(*) as count FROM notifications 
+        WHERE ((user_id = '$userid' AND user_type = 'patient') OR user_type = 'all') 
+        AND is_read = 0
+    ");
+    
+    if($unread_query && $unread_query->num_rows > 0) {
+        $unread_data = $unread_query->fetch_assoc();
+        $unread_count = $unread_data['count'];
+    }
+} else {
+    // Table doesn't exist, create it
+    $create_table = $database->query("
+        CREATE TABLE IF NOT EXISTS `notifications` (
+            `notification_id` INT AUTO_INCREMENT PRIMARY KEY,
+            `user_id` INT NOT NULL,
+            `user_type` ENUM('patient', 'doctor', 'admin') NOT NULL,
+            `title` VARCHAR(255) NOT NULL,
+            `message` TEXT NOT NULL,
+            `type` ENUM('appointment', 'prescription', 'medical_note', 'system', 'reminder') DEFAULT 'system',
+            `related_id` INT DEFAULT NULL COMMENT 'ID of related record (appointment_id, prescription_id, etc.)',
+            `is_read` TINYINT(1) DEFAULT 0 COMMENT '0=unread, 1=read',
+            `priority` ENUM('low', 'medium', 'high') DEFAULT 'medium',
+            `expiry_date` DATETIME DEFAULT NULL COMMENT 'When notification should expire',
+            `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            `read_at` TIMESTAMP NULL DEFAULT NULL,
+            INDEX `idx_user` (`user_id`, `user_type`),
+            INDEX `idx_read_status` (`is_read`),
+            INDEX `idx_created_at` (`created_at`),
+            INDEX `idx_type` (`type`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+    ");
+    
+    if($create_table) {
+        error_log("Notifications table created successfully");
+    } else {
+        error_log("Error creating notifications table: " . $database->error);
+    }
+}
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/animations.css">
-    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/animations.css">      
+    <link rel="stylesheet" href="../css/main.css">      
     <link rel="stylesheet" href="../css/admin.css">
-    <title>Dashboard</title>
+    <title>Tableau de bord</title>
     <style>
         .dashbord-tables{
             animation: transitionIn-Y-over 0.5s;
@@ -56,6 +117,153 @@ $list11 = $database->query("select docname,docemail from doctor;");
         }
         .sub-table,.anime{
             animation: transitionIn-Y-bottom 0.5s;
+        }
+        
+        /* Notification Styles */
+        .notification-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .notification-bell {
+            position: relative;
+            cursor: pointer;
+            font-size: 24px;
+            padding: 10px;
+            color: #2c5cc7;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .notification-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 350px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .notification-dropdown.show {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        .notification-header {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f9fa;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .notification-header h3 {
+            margin: 0;
+            font-size: 16px;
+            color: #2c5cc7;
+        }
+        
+        .mark-all-read {
+            background: none;
+            border: none;
+            color: #2c5cc7;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        
+        .notification-list {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+        
+        .notification-item {
+            padding: 15px;
+            border-bottom: 1px solid #f1f1f1;
+            display: flex;
+            align-items: flex-start;
+            transition: background-color 0.2s;
+        }
+        
+        .notification-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .notification-item.unread {
+            background-color: #e8f4ff;
+        }
+        
+        .notification-icon {
+            margin-right: 15px;
+            font-size: 18px;
+            color: #2c5cc7;
+            flex-shrink: 0;
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .notification-message {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .notification-time {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .notification-empty {
+            padding: 20px;
+            text-align: center;
+            color: #999;
+        }
+        
+        .notification-footer {
+            padding: 10px 15px;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+        
+        .view-all-link {
+            color: #2c5cc7;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
     </style>
 </head>
@@ -77,7 +285,7 @@ $list11 = $database->query("select docname,docemail from doctor;");
                             </tr>
                             <tr>
                                 <td colspan="2">
-                                    <a href="../logout.php" ><input type="button" value="Log out" class="logout-btn btn-primary-soft btn"></a>
+                                    <a href="../logout.php" ><input type="button" value="Se déconnecter" class="logout-btn btn-primary-soft btn"></a>
                                 </td>
                             </tr>
                         </table>
@@ -85,27 +293,35 @@ $list11 = $database->query("select docname,docemail from doctor;");
                 </tr>
                 <tr class="menu-row" >
                     <td class="menu-btn menu-icon-home menu-active menu-icon-home-active" >
-                        <a href="index.php" class="non-style-link-menu non-style-link-menu-active"><div><p class="menu-text">Home</p></a></div></a>
+                        <a href="index.php" class="non-style-link-menu non-style-link-menu-active"><div><p class="menu-text">Accueil</p></a></div></a>
                     </td>
                 </tr>
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-doctor">
-                        <a href="doctors.php" class="non-style-link-menu"><div><p class="menu-text">All Doctors</p></a></div>
+                        <a href="doctors.php" class="non-style-link-menu"><div><p class="menu-text">Tous les médecins</p></a></div>
                     </td>
                 </tr>
                 <tr class="menu-row" >
                     <td class="menu-btn menu-icon-session">
-                        <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">Scheduled Sessions</p></div></a>
+                        <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">Séances programmées</p></div></a>
                     </td>
                 </tr>
                 <tr class="menu-row" >
                     <td class="menu-btn menu-icon-appoinment">
-                        <a href="appointment.php" class="non-style-link-menu"><div><p class="menu-text">My Bookings</p></a></div>
+                        <a href="appointment.php" class="non-style-link-menu"><div><p class="menu-text">Mes réservations</p></a></div>
                     </td>
                 </tr>
+                
+                <!-- NEW: Medical Record Option -->
+                <tr class="menu-row">
+                    <td class="menu-btn menu-icon-medical-record">
+                        <a href="patient_medical_record.php" class="non-style-link-menu"><div><p class="menu-text">Dossier Médical</p></a></div>
+                    </td>
+                </tr>
+                
                 <tr class="menu-row" >
                     <td class="menu-btn menu-icon-settings">
-                        <a href="settings.php" class="non-style-link-menu"><div><p class="menu-text">Settings</p></a></div>
+                        <a href="settings.php" class="non-style-link-menu"><div><p class="menu-text">Paramètres</p></a></div>
                     </td>
                 </tr>
             </table>
@@ -114,19 +330,65 @@ $list11 = $database->query("select docname,docemail from doctor;");
             <table border="0" width="100%" style=" border-spacing: 0;margin:0;padding:0;" >
                 <tr>
                     <td colspan="1" class="nav-bar" >
-                        <p style="font-size: 23px;padding-left:12px;font-weight: 600;margin-left:20px;">Home</p>
+                        <p style="font-size: 23px;padding-left:12px;font-weight: 600;margin-left:20px;">Accueil</p>
                     </td>
                     <td width="25%"></td>
                     <td width="15%">
                         <p style="font-size: 14px;color: rgb(119, 119, 119);padding: 0;margin: 0;text-align: right;">
-                            Today's Date
+                            Date du jour
                         </p>
                         <p class="heading-sub12" style="padding: 0;margin: 0;">
                             <?php echo $today; ?>
                         </p>
                     </td>
-                    <td width="10%">
+                    <td width="5%">
                         <button class="btn-label" style="display: flex;justify-content: center;align-items: center;"><img src="../img/calendar.svg" width="100%"></button>
+                    </td>
+                    <td width="5%">
+                        <!-- Notification Bell -->
+                        <div class="notification-container">
+                            <div class="notification-bell" id="notificationBell">
+                                🔔
+                                <?php if ($unread_count > 0): ?>
+                                    <span class="notification-badge"><?php echo $unread_count; ?></span>
+                                <?php endif; ?>
+                            </div>
+                            <div class="notification-dropdown" id="notificationDropdown">
+                                <div class="notification-header">
+                                    <h3>Notifications</h3>
+                                    <button class="mark-all-read" id="markAllRead">Tout marquer comme lu</button>
+                                </div>
+                                <ul class="notification-list">
+                                    <?php if (count($notifications) > 0): ?>
+                                        <?php foreach ($notifications as $notification): ?>
+                                            <li class="notification-item <?php echo $notification['is_read'] == 0 ? 'unread' : ''; ?>" data-id="<?php echo $notification['notification_id']; ?>">
+                                                <div class="notification-icon">
+                                                    <?php 
+                                                    $icon = '📋';
+                                                    if ($notification['type'] === 'appointment') $icon = '📅';
+                                                    if ($notification['type'] === 'prescription') $icon = '💊';
+                                                    if ($notification['type'] === 'system') $icon = '📢';
+                                                    if ($notification['type'] === 'medical_note') $icon = '📝';
+                                                    if ($notification['type'] === 'reminder') $icon = '⏰';
+                                                    echo $icon;
+                                                    ?>
+                                                </div>
+                                                <div class="notification-content">
+                                                    <div class="notification-title"><?php echo htmlspecialchars($notification['title']); ?></div>
+                                                    <div class="notification-message"><?php echo htmlspecialchars($notification['message']); ?></div>
+                                                    <div class="notification-time"><?php echo date('d M, Y H:i', strtotime($notification['created_at'])); ?></div>
+                                                </div>
+                                            </li>
+                                        <?php endforeach; ?>
+                                    <?php else: ?>
+                                        <li class="notification-empty">Aucune notification</li>
+                                    <?php endif; ?>
+                                </ul>
+                                <div class="notification-footer">
+                                    <a href="patient_notifications.php" class="view-all-link">Voir toutes les notifications</a>
+                                </div>
+                            </div>
+                        </div>
                     </td>
                 </tr>
                 <tr>
@@ -135,16 +397,16 @@ $list11 = $database->query("select docname,docemail from doctor;");
                             <table class="filter-container doctor-header patient-header" style="border: none;width:95%" border="0" >
                                 <tr>
                                     <td >
-                                        <h3>Welcome!</h3>
+                                        <h3>Bienvenue !</h3>
                                         <h1><?php echo $username ?>.</h1>
-                                        <p>Not sure about doctors? No problem, check the
-                                            <a href="doctors.php" class="non-style-link"><b>"All Doctors"</b></a> section or
-                                            <a href="schedule.php" class="non-style-link"><b>"Sessions"</b></a>.<br>
-                                            Track your past and future appointments.<br>Also discover your doctor's or consultant's expected arrival time.<br><br>
+                                        <p>Vous n'avez pas d'idée sur les médecins ? Pas de problème, consultez la section 
+                                            <a href="doctors.php" class="non-style-link"><b>"Tous les médecins"</b></a> ou 
+                                            <a href="schedule.php" class="non-style-link"><b>"Séances"</b></a>.<br>
+                                            Suivez l'historique de vos rendez-vous passés et futurs.<br>Découvrez également l'heure d'arrivée prévue de votre médecin ou consultant médical.<br><br>
                                         </p>
-                                        <h3>Book an appointment with a doctor here</h3>
+                                        <h3>Prendre rendez-vous avec un médecin ici</h3>
                                         <form action="schedule.php" method="post" style="display: flex">
-                                            <input type="search" name="search" class="input-text " placeholder="Search for a doctor and we will find available sessions" list="doctors" style="width:45%;">&nbsp;&nbsp;
+                                            <input type="search" name="search" class="input-text " placeholder="Cherchez un médecin et nous trouverons les séances disponibles" list="doctors" style="width:45%;">&nbsp;&nbsp;
                                             <?php
                                                 echo '<datalist id="doctors">';
                                                 for ($y=0;$y<$list11->num_rows;$y++){
@@ -154,7 +416,7 @@ $list11 = $database->query("select docname,docemail from doctor;");
                                                 };
                                                 echo ' </datalist>';
                                             ?>
-                                            <input type="Submit" value="Search" class="login-btn btn-primary btn" style="padding-left: 25px;padding-right: 25px;padding-top: 10px;padding-bottom: 10px;">
+                                            <input type="Submit" value="Rechercher" class="login-btn btn-primary btn" style="padding-left: 25px;padding-right: 25px;padding-top: 10px;padding-bottom: 10px;">
                                             <br><br>
                                         </form>
                                     </td>
@@ -172,7 +434,7 @@ $list11 = $database->query("select docname,docemail from doctor;");
                                         <table class="filter-container" style="border: none;" border="0">
                                             <tr>
                                                 <td colspan="4">
-                                                    <p style="font-size: 20px;font-weight:600;padding-left: 12px;">Status</p>
+                                                    <p style="font-size: 20px;font-weight:600;padding-left: 12px;">Statut</p>
                                                 </td>
                                             </tr>
                                             <tr>
@@ -183,7 +445,7 @@ $list11 = $database->query("select docname,docemail from doctor;");
                                                                 <?php echo $doctorrow_count->num_rows ?>
                                                             </div><br>
                                                             <div class="h3-dashboard">
-                                                                All Doctors &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                Tous les médecins &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                                             </div>
                                                         </div>
                                                         <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/doctors-hover.svg');"></div>
@@ -196,7 +458,7 @@ $list11 = $database->query("select docname,docemail from doctor;");
                                                                 <?php echo $patientrow_count->num_rows ?>
                                                             </div><br>
                                                             <div class="h3-dashboard">
-                                                                All Patients &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                Tous les patients &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                                             </div>
                                                         </div>
                                                         <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/patients-hover.svg');"></div>
@@ -211,7 +473,7 @@ $list11 = $database->query("select docname,docemail from doctor;");
                                                                 <?php echo $appointmentrow_count->num_rows ?>
                                                             </div><br>
                                                             <div class="h3-dashboard" >
-                                                                New Bookings &nbsp;&nbsp;
+                                                                Nouvelles réservations &nbsp;&nbsp;
                                                             </div>
                                                         </div>
                                                         <div class="btn-icon-back dashboard-icons" style="margin-left: 0px;background-image: url('../img/icons/book-hover.svg');"></div>
@@ -224,7 +486,7 @@ $list11 = $database->query("select docname,docemail from doctor;");
                                                                 <?php echo $schedulerow_count->num_rows ?>
                                                             </div><br>
                                                             <div class="h3-dashboard" style="font-size: 15px">
-                                                                Sessions Today
+                                                                Séances aujourd'hui
                                                             </div>
                                                         </div>
                                                         <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/session-iceblue.svg');"></div>
@@ -235,23 +497,23 @@ $list11 = $database->query("select docname,docemail from doctor;");
                                     </center>
                                 </td>
                                 <td>
-                                    <p style="font-size: 20px;font-weight:600;padding-left: 40px;" class="anime">Your Upcoming Bookings</p>
+                                    <p style="font-size: 20px;font-weight:600;padding-left: 40px;" class="anime">Vos prochaines réservations</p>
                                     <center>
                                         <div class="abc scroll" style="height: 250px;padding: 0;margin: 0;">
                                             <table width="85%" class="sub-table scrolldown" border="0" >
                                                 <thead>
                                                     <tr>
                                                         <th class="table-headin">
-                                                            Appointment Number
+                                                            Numéro de rendez-vous
                                                         </th>
                                                         <th class="table-headin">
-                                                            Session Title
+                                                            Titre de la séance
                                                         </th>
                                                         <th class="table-headin">
-                                                            Doctor
+                                                            Médecin
                                                         </th>
                                                         <th class="table-headin">
-                                                            Scheduled Date and Time
+                                                            Date et heure prévues
                                                         </th>
                                                     </tr>
                                                 </thead>
@@ -261,15 +523,15 @@ $list11 = $database->query("select docname,docemail from doctor;");
                                                         $sqlmain= "select * from schedule inner join appointment on schedule.scheduleid=appointment.scheduleid inner join patient on patient.pid=appointment.pid inner join doctor on schedule.docid=doctor.docid where patient.pid=$userid and schedule.scheduledate>='$today' order by schedule.scheduledate asc";
                                                         $result= $database->query($sqlmain);
                                                         
-                                                        if($result->num_rows==0){
+                                                        if(!$result || $result->num_rows==0){
                                                             echo '<tr>
                                                             <td colspan="4">
                                                             <br><br><br><br>
                                                             <center>
                                                             <img src="../img/notfound.svg" width="25%">
                                                             <br>
-                                                            <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">Nothing to display here!</p>
-                                                            <a class="non-style-link" href="schedule.php"><button class="login-btn btn-primary-soft btn" style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Book Appointment &nbsp;</button>
+                                                            <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">Rien à afficher ici !</p>
+                                                            <a class="non-style-link" href="schedule.php"><button class="login-btn btn-primary-soft btn" style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Prendre rendez-vous &nbsp;</button>
                                                             </a>
                                                             </center>
                                                             <br><br><br><br>
@@ -319,21 +581,21 @@ $list11 = $database->query("select docname,docemail from doctor;");
     <!-- CHATBOT WIDGET -->
     <div id="chat-widget" class="chat-widget hidden">
         <div class="chat-header">
-            <h4>🏥 DOCTO LINK AI Assistant</h4>
+            <h4>🏥 DOCTO LINK Assistant IA</h4>
             <button id="chat-close">×</button>
         </div>
         <div id="chat-messages" class="chat-messages">
             <div class="message ai-message">
-                Hello <?php echo $username; ?>! I am your DOCTO LINK assistant. How can I help you today?
-                <br><small><em>Note: This is for informational purposes only. Always consult a healthcare professional for medical advice.</em></small>
+                Bonjour <?php echo $username; ?> ! Je suis votre assistant DOCTO LINK. Comment puis-je vous aider aujourd'hui ?
+                <br><small><em>Note : Ceci est uniquement à titre informatif. Consultez toujours un professionnel de santé pour des conseils médicaux.</em></small>
             </div>
         </div>
         <div class="chat-input">
-            <input type="text" id="chat-input" placeholder="Ask me a question..." />
-            <button id="chat-send">Send</button>
+            <input type="text" id="chat-input" placeholder="Posez-moi une question..." />
+            <button id="chat-send">Envoyer</button>
         </div>
     </div>
-    <button id="chat-toggle" class="chat-toggle">💬 AI Help</button>
+    <button id="chat-toggle" class="chat-toggle">💬 Aide IA</button>
 
     <style>
     /* Styles du chatbot */
@@ -441,7 +703,7 @@ $list11 = $database->query("select docname,docemail from doctor;");
     </style>
 
     <script>
-    // JavaScript Chatbot
+    // JavaScript Chatbot en français
     let chatOpen = false;
     document.getElementById('chat-toggle').addEventListener('click', function() {
         const widget = document.getElementById('chat-widget');
@@ -505,6 +767,161 @@ $list11 = $database->query("select docname,docemail from doctor;");
         messageDiv.innerHTML = text;
         messagesDiv.appendChild(messageDiv);
         messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+    </script>
+    
+    <!-- Notification JavaScript -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const notificationBell = document.getElementById('notificationBell');
+        const notificationDropdown = document.getElementById('notificationDropdown');
+        const markAllReadBtn = document.getElementById('markAllRead');
+        
+        // Toggle notification dropdown
+        notificationBell.addEventListener('click', function(e) {
+            e.stopPropagation();
+            notificationDropdown.classList.toggle('show');
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!notificationBell.contains(e.target) && !notificationDropdown.contains(e.target)) {
+                notificationDropdown.classList.remove('show');
+            }
+        });
+        
+        // Mark all as read
+        markAllReadBtn.addEventListener('click', function() {
+            const unreadItems = document.querySelectorAll('.notification-item.unread');
+            const notificationIds = Array.from(unreadItems).map(item => item.getAttribute('data-id'));
+            
+            if (notificationIds.length > 0) {
+                // Send AJAX request to mark notifications as read
+                fetch('mark_notifications_read.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ notification_ids: notificationIds })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Update UI
+                        unreadItems.forEach(item => {
+                            item.classList.remove('unread');
+                        });
+                        
+                        // Update badge count
+                        const badge = document.querySelector('.notification-badge');
+                        if (badge) {
+                            badge.remove();
+                        }
+                        
+                        alert('Toutes les notifications ont été marquées comme lues.');
+                    } else {
+                        alert('Erreur: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Erreur lors du marquage des notifications comme lues.');
+                });
+            } else {
+                alert('Aucune notification non lue à marquer.');
+            }
+        });
+        
+        // Mark individual notification as read when clicked
+        const notificationItems = document.querySelectorAll('.notification-item');
+        notificationItems.forEach(item => {
+            item.addEventListener('click', function() {
+                if (this.classList.contains('unread')) {
+                    const notificationId = this.getAttribute('data-id');
+                    
+                    // Send AJAX request to mark this notification as read
+                    fetch('mark_notification_read.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ notification_id: notificationId })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            this.classList.remove('unread');
+                            
+                            // Update badge count
+                            const badge = document.querySelector('.notification-badge');
+                            if (badge) {
+                                const count = parseInt(badge.textContent) - 1;
+                                if (count > 0) {
+                                    badge.textContent = count;
+                                } else {
+                                    badge.remove();
+                                }
+                            }
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                    });
+                }
+            });
+        });
+        
+        // Check for new notifications periodically
+        setInterval(checkNewNotifications, 30000); // Check every 30 seconds
+    });
+    
+    function checkNewNotifications() {
+        fetch('check_new_notifications.php')
+            .then(response => response.json())
+            .then(data => {
+                if (data.count > 0) {
+                    // Update badge
+                    let badge = document.querySelector('.notification-badge');
+                    if (!badge) {
+                        badge = document.createElement('span');
+                        badge.className = 'notification-badge';
+                        document.getElementById('notificationBell').appendChild(badge);
+                    }
+                    badge.textContent = data.count;
+                    
+                    // Show notification alert
+                    if (data.count === 1) {
+                        showNotificationAlert('Vous avez ' + data.count + ' nouvelle notification');
+                    } else {
+                        showNotificationAlert('Vous avez ' + data.count + ' nouvelles notifications');
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error checking notifications:', error);
+            });
+    }
+    
+    function showNotificationAlert(message) {
+        // Create and show a temporary alert
+        const alert = document.createElement('div');
+        alert.style.position = 'fixed';
+        alert.style.top = '20px';
+        alert.style.right = '20px';
+        alert.style.backgroundColor = '#2c5cc7';
+        alert.style.color = 'white';
+        alert.style.padding = '15px 20px';
+        alert.style.borderRadius = '5px';
+        alert.style.zIndex = '10000';
+        alert.style.boxShadow = '0 3px 10px rgba(0,0,0,0.2)';
+        alert.textContent = message;
+        
+        document.body.appendChild(alert);
+        
+        // Remove after 3 seconds
+        setTimeout(() => {
+            alert.remove();
+        }, 3000);
     }
     </script>
 </body>

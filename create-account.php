@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="css/main.css">  
     <link rel="stylesheet" href="css/signup.css">
         
-    <title>Create an Account</title>
+    <title>Créer un compte</title>
     <style>
         .container{
             animation: transitionIn-X 0.5s;
@@ -18,28 +18,31 @@
 <body>
 <?php
 
+// Apprendre depuis w3schools.com
+// Réinitialiser toutes les variables côté serveur
+
 session_start();
 
 $_SESSION["user"]="";
 $_SESSION["usertype"]="";
 
-// Set timezone
+// Définir le nouveau fuseau horaire
 date_default_timezone_set('Africa/Douala');
 $date = date('Y-m-d');
 
-// Store current date in session
+// Stocker la date actuelle dans la session
 $_SESSION["date"]=$date;
 
-// Import database connection
+// Importer la connexion à la base de données
 include("connection.php");
 
-// Check if form submitted
+// Vérifier si le formulaire a été soumis
 if($_POST){
 
-    // Select all existing users
+    // Sélectionner tous les utilisateurs existants
     $result= $database->query("select * from webuser");
 
-    // Retrieve personal info from session
+    // Récupérer les informations personnelles de la session
     $fname=$_SESSION['personal']['fname'];
     $lname=$_SESSION['personal']['lname'];
     $name=$fname." ".$lname;
@@ -51,38 +54,38 @@ if($_POST){
     $newpassword=$_POST['newpassword'];
     $cpassword=$_POST['cpassword'];
     
-    // Check if password and confirmation match
+    // Vérifier si le mot de passe et la confirmation correspondent
     if ($newpassword==$cpassword){
-        // Check if account already exists with this email
+        // Vérifier si un compte existe déjà avec cet e-mail
         $sqlmain= "select * from webuser where email=?;";
         $stmt = $database->prepare($sqlmain);
         $stmt->bind_param("s",$email);
         $stmt->execute();
         $result = $stmt->get_result();
         if($result->num_rows==1){
-            $error='<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">An account already exists for this email address.</label>';
+            $error='<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Un compte existe déjà pour cette adresse e-mail.</label>';
         }else{
-            // Insert new user into database
+            // Insérer le nouvel utilisateur dans la base de données
             $database->query("insert into patient(pemail,pname,ppassword, paddress, pnic,pdob,ptel) values('$email','$name','$newpassword','$address','$nic','$dob','$tele');");
             $database->query("insert into webuser values('$email','p')");
 
-            // Save session info for logged-in user
+            // Enregistrer les informations de session pour l'utilisateur connecté
             $_SESSION["user"]=$email;
             $_SESSION["usertype"]="p";
             $_SESSION["username"]=$fname;
 
-            // Redirect to patient dashboard
+            // Rediriger vers le tableau de bord du patient
             header('Location: patient/index.php');
             $error='<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;"></label>';
         }
         
     }else{
-        // Error message if passwords do not match
-        $error='<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Password confirmation error! Please confirm again.</label>';
+        // Message d'erreur si les mots de passe ne correspondent pas
+        $error='<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Erreur de confirmation du mot de passe ! Veuillez confirmer à nouveau.</label>';
     }
 
 }else{
-    // Form not submitted
+    // Formulaire non soumis
     $error='<label for="promter" class="form-label"></label>';
 }
 
@@ -93,24 +96,24 @@ if($_POST){
     <table border="0" style="width: 69%;">
         <tr>
             <td colspan="2">
-                <p class="header-text">Let's get started</p>
-                <p class="sub-text">Create your user account now.</p>
+                <p class="header-text">Commençons</p>
+                <p class="sub-text">C’est parti, créez maintenant votre compte utilisateur.</p>
             </td>
         </tr>
         <tr>
             <form action="" method="POST" >
             <td class="label-td" colspan="2">
-                <label for="newemail" class="form-label">Email: </label>
+                <label for="newemail" class="form-label">E-mail : </label>
             </td>
         </tr>
         <tr>
             <td class="label-td" colspan="2">
-                <input type="email" name="newemail" class="input-text" placeholder="Email address" required>
+                <input type="email" name="newemail" class="input-text" placeholder="Adresse e-mail" required>
             </td>
         </tr>
         <tr>
             <td class="label-td" colspan="2">
-                <label for="tele" class="form-label">Phone Number: </label>
+                <label for="tele" class="form-label">Numéro de téléphone : </label>
             </td>
         </tr>
         <tr>
@@ -120,22 +123,22 @@ if($_POST){
         </tr>
         <tr>
             <td class="label-td" colspan="2">
-                <label for="newpassword" class="form-label">Create a new password: </label>
+                <label for="newpassword" class="form-label">Créer un nouveau mot de passe : </label>
             </td>
         </tr>
         <tr>
             <td class="label-td" colspan="2">
-                <input type="password" name="newpassword" class="input-text" placeholder="New password" required>
+                <input type="password" name="newpassword" class="input-text" placeholder="Nouveau mot de passe" required>
             </td>
         </tr>
         <tr>
             <td class="label-td" colspan="2">
-                <label for="cpassword" class="form-label">Confirm password: </label>
+                <label for="cpassword" class="form-label">Confirmer le mot de passe : </label>
             </td>
         </tr>
         <tr>
             <td class="label-td" colspan="2">
-                <input type="password" name="cpassword" class="input-text" placeholder="Confirm password" required>
+                <input type="password" name="cpassword" class="input-text" placeholder="Confirmer le mot de passe" required>
             </td>
         </tr>
         <tr>
@@ -145,17 +148,17 @@ if($_POST){
         </tr>
         <tr>
             <td>
-                <input type="reset" value="Reset" class="login-btn btn-primary-soft btn" >
+                <input type="reset" value="Réinitialiser" class="login-btn btn-primary-soft btn" >
             </td>
             <td>
-                <input type="submit" value="Sign Up" class="login-btn btn-primary btn">
+                <input type="submit" value="S’inscrire" class="login-btn btn-primary btn">
             </td>
         </tr>
         <tr>
             <td colspan="2">
                 <br>
-                <label for="" class="sub-text" style="font-weight: 280;">Already have an account? </label>
-                <a href="login.php" class="hover-link1 non-style-link">Log in</a>
+                <label for="" class="sub-text" style="font-weight: 280;">Vous avez déjà un compte&#63; </label>
+                <a href="login.php" class="hover-link1 non-style-link">Se connecter</a>
                 <br><br><br>
             </td>
         </tr>

@@ -1,36 +1,23 @@
-# Translation Progress
+# TODO - Polish UIs for Doctors Management Pages
 
-## Patient Files
-- [x] patient/index.php - Translated to English
-- [x] patient/appointment.php - Already in English
-- [x] patient/booking.php - Translated to English
-- [x] patient/doctors.php - Translated to English
-- [x] patient/schedule.php - Translated to English
-- [x] patient/settings.php - Translated to English
+## Steps to Complete
 
-## Doctor Files
-- [x] doctor/index.php - Already in English (minor syntax fixes applied)
-- [x] doctor/appointment.php -  Translated to English
-- [ ] doctor/doctors.php
-- [ ] doctor/schedule.php
-- [ ] doctor/settings.php
+- [ ] Analyze and update doctor/doctors.php UI:
+  - Improve table styling: borders, hover effects, alternating row colors, spacing
+  - Enhance buttons: consistent size, hover effects, icon alignment, colors
+  - Modernize forms: convert table-based forms to div-based layouts, add validation styles
+  - Add responsiveness: media queries, flexbox improvements
+  - Standardize spacing, colors, fonts, and French text consistency
+  - Add modern touches: shadows, gradients, typography improvements
+  - Improve accessibility: contrast, ARIA labels
 
-## Admin Files
-- [ ] admin/index.php
-- [ ] admin/doctors.php
-- [ ] admin/patients.php
-- [ ] admin/schedule.php
-- [ ] admin/appointment.php
-- [ ] admin/settings.php
+- [ ] Analyze and update admin/doctors.php UI with similar improvements as above
 
-## Nurse Files
-- [ ] nurse/index.php
-- [ ] nurse/doctors.php
-- [ ] nurse/patients.php
-- [ ] nurse/schedule.php
-- [ ] nurse/appointment.php
-- [ ] nurse/settings.php
+- [ ] Review and update CSS files (css/main.css, css/admin.css) if needed to support UI improvements
 
-## Other Files
-- [ ] login.php - Already in English
-- [ ] signup.php - Already in English
+- [ ] Test updated pages for functionality and appearance
+- [ ] Verify no breaking changes in PHP logic
+
+## Notes
+- Changes should maintain existing functionality
+- Focus on visual polish and user experience improvements
