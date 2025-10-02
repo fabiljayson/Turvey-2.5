@@ -95,7 +95,7 @@ $unread_query->close();
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/animations.css">      
-    <link rel="stylesheet" href="../css/main.css">      
+    <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/admin.css">
     <title>Tableau de bord</title>
     <style>
@@ -194,7 +194,7 @@ $unread_query->close();
         
         .notification-item {
             padding: 15px;
-            border-bottom: 1px solid $f1f1f1;
+            border-bottom: 1px solid f1f1f1;
             display: flex;
             align-items: flex-start;
             transition: background-color 0.2s;
@@ -278,7 +278,7 @@ $unread_query->close();
                             </tr>
                             <tr>
                                 <td colspan="2">
-                                    <a href="../logout.php"><input type="button" value="Se déconnecter" class="logout-btn btn-primary-soft btn"></a>
+                                    <a href="../logout.php"><input type="button" value="Log out" class="logout-btn btn-primary-soft btn"></a>
                                 </td>
                             </tr>
                         </table>
@@ -286,53 +286,53 @@ $unread_query->close();
                 </tr>
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-dashbord menu-active menu-icon-dashbord-active">
-                        <a href="index.php" class="non-style-link-menu non-style-link-menu-active"><div><p class="menu-text">Tableau de bord</p></div></a>
+                        <a href="index.php" class="non-style-link-menu non-style-link-menu-active"><div><p class="menu-text">Dashboard</p></a></div>
                     </td>
                 </tr>
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-appoinment">
-                        <a href="appointment.php" class="non-style-link-menu"><div><p class="menu-text">Mes Rendez-vous</p></div></a>
+                        <a href="appointment.php" class="non-style-link-menu"><div><p class="menu-text">My Appointments</p></a></div>
                     </td>
                 </tr>
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-session">
-                        <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">Mes Séances</p></div></a>
+                        <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">My Sessions</p></a></div>
                     </td>
                 </tr>
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-patient">
-                        <a href="patient.php" class="non-style-link-menu"><div><p class="menu-text">Mes Patients</p></div></a>
+                        <a href="patient.php" class="non-style-link-menu"><div><p class="menu-text">My Patients</p></a></div>
                     </td>
                 </tr>
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-prescription">
-                        <a href="create_prescription.php" class="non-style-link-menu"><p class="menu-text">Créer Ordonnance</p></a>
+                        <a href="create_prescription.php" class="non-style-link-menu"><div><p class="menu-text">Create Prescription</p></a></div>
                     </td>
                 </tr>
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-record">
-                        <a href="medical_record.php" class="non-style-link-menu"><p class="menu-text">Dossier Médical</p></a>
+                        <a href="medical_record.php" class="non-style-link-menu"><div><p class="menu-text">Medical Record</p></a></div>
                     </td>
                 </tr>
                 
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-settings">
-                        <a href="settings.php" class="non-style-link-menu"><div><p class="menu-text">Paramètres</p></div></a>
+                        <a href="settings.php" class="non-style-link-menu"><div><p class="menu-text">Settings</p></a></div>
                     </td>
                 </tr>
             </table>
         </div>
         
-        <div class="dash-body" style="margin-top: 15px">
+        <div class="dash-body" style="margin-top: 15px;">
             <table border="0" width="100%" style="border-spacing: 0;margin:0;padding:0;">
                 <tr>
                     <td colspan="1" class="nav-bar">
-                        <p style="font-size: 23px;padding-left:12px;font-weight: 600;margin-left:20px;">Accueil</p>
+                        <p style="font-size: 23px;padding-left:12px;font-weight: 600;margin-left:20px;">Dashboard</p>
                     </td>
                     <td width="25%"></td>
                     <td width="15%">
                         <p style="font-size: 14px;color: rgb(119, 119, 119);padding: 0;margin: 0;text-align: right;">
-                            Date d'aujourd'hui
+                            Today's Date
                         </p>
                         <p class="heading-sub12" style="padding: 0;margin: 0;">
                             <?php echo htmlspecialchars($today); ?>
@@ -355,7 +355,7 @@ $unread_query->close();
                             <div class="notification-dropdown" id="notificationDropdown">
                                 <div class="notification-header">
                                     <h3>Notifications</h3>
-                                    <button class="mark-all-read" id="markAllRead">Tout marquer comme lu</button>
+                                    <button class="mark-all-read" id="markAllRead">Mark all as read</button>
                                 </div>
                                 <ul class="notification-list">
                                     <?php if (count($notifications) > 0): ?>
@@ -379,11 +379,11 @@ $unread_query->close();
                                             </li>
                                         <?php endforeach; ?>
                                     <?php else: ?>
-                                        <li class="notification-empty">Aucune notification</li>
+                                        <li class="notification-empty">No notifications</li>
                                     <?php endif; ?>
                                 </ul>
                                 <div class="notification-footer">
-                                    <a href="notifications.php" class="view-all-link">Voir toutes les notifications</a>
+                                    <a href="notifications.php" class="view-all-link">View all notifications</a>
                                 </div>
                             </div>
                         </div>
@@ -396,13 +396,13 @@ $unread_query->close();
                             <table class="filter-container doctor-header" style="border: none;width:95%" border="0">
                                 <tr>
                                     <td>
-                                        <h3>Bienvenue !</h3>
+                                        <h3>Welcome back,</h3>
                                         <h1><?php echo htmlspecialchars($username); ?>.</h1>
-                                        <p>Merci de nous avoir rejoints... Nous essayons toujours de vous offrir un service complet<br>
-                                        Vous pouvez consulter votre emploi du temps quotidien et accéder aux rendez-vous des patients depuis chez vous !<br><br>
+                                        <p>Thank you for joining us. We are always striving to provide you with a complete service.<br>
+                                        You can view your daily schedule and reach your patients for appointments right from home!<br><br>
                                         </p>
-                                        <a href="appointment.php" class="non-style-link">
-                                            <button class="btn-primary btn" style="width:30%">Voir mes rendez-vous</button>
+                                        <a href="appointment.php" class="non-style-link-menu">
+                                            <button class="btn-primary btn" style="width:30%">View My Appointments</button>
                                         </a>
                                         <br><br>
                                     </td>
@@ -421,7 +421,7 @@ $unread_query->close();
                                         <table class="filter-container" style="border: none;" border="0">
                                             <tr>
                                                 <td colspan="4">
-                                                    <p style="font-size: 20px;font-weight:600;padding-left: 12px;">Statut</p>
+                                                    <p style="font-size: 20px;font-weight:600;padding-left: 12px;">Overview</p>
                                                 </td>
                                             </tr>
                                             <tr>
@@ -432,7 +432,7 @@ $unread_query->close();
                                                                 <?php echo htmlspecialchars($doctorrow->num_rows); ?>
                                                             </div><br>
                                                             <div class="h3-dashboard">
-                                                                Tous les médecins &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                Doctors &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                                             </div>
                                                         </div>
                                                         <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/doctors-hover.svg');"></div>
@@ -445,7 +445,7 @@ $unread_query->close();
                                                                 <?php echo htmlspecialchars($patientrow->num_rows); ?>
                                                             </div><br>
                                                             <div class="h3-dashboard">
-                                                                Tous les patients &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                Patients &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                                             </div>
                                                         </div>
                                                         <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/patients-hover.svg');"></div>
@@ -460,7 +460,7 @@ $unread_query->close();
                                                                 <?php echo htmlspecialchars($appointmentrow->num_rows); ?>
                                                             </div><br>
                                                             <div class="h3-dashboard">
-                                                                Nouvelles réservations &nbsp;&nbsp;
+                                                                New Bookings &nbsp;&nbsp;
                                                             </div>
                                                         </div>
                                                         <div class="btn-icon-back dashboard-icons" style="margin-left: 0px;background-image: url('../img/icons/book-hover.svg');"></div>
@@ -473,7 +473,7 @@ $unread_query->close();
                                                                 <?php echo htmlspecialchars($schedulerow->num_rows); ?>
                                                             </div><br>
                                                             <div class="h3-dashboard" style="font-size: 15px">
-                                                                Séances d'aujourd'hui
+                                                                Today's Sessions
                                                             </div>
                                                         </div>
                                                         <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/session-iceblue.svg');"></div>
@@ -484,15 +484,15 @@ $unread_query->close();
                                     </center>
                                 </td>
                                 <td>
-                                    <p id="anim" style="font-size: 20px;font-weight:600;padding-left: 40px;">Vos prochaines séances jusqu'à la semaine prochaine</p>
+                                    <p id="anim" style="font-size: 20px;font-weight:600;padding-left: 40px;">Your Upcoming Sessions for the Next 7 Days</p>
                                     <center>
                                         <div class="abc scroll" style="height: 250px;padding: 0;margin: 0;">
                                             <table width="85%" class="sub-table scrolldown" border="0">
                                                 <thead>
                                                     <tr>
-                                                        <th class="table-headin">Titre de la séance</th>
-                                                        <th class="table-headin">Date prévue</th>
-                                                        <th class="table-headin">Heure</th>
+                                                        <th class="table-headin">Session Title</th>
+                                                        <th class="table-headin">Scheduled Date</th>
+                                                        <th class="table-headin">Time</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -509,10 +509,9 @@ $unread_query->close();
                                                         <td colspan="4">
                                                         <br><br><br><br>
                                                         <center>
-                                                        <img src="../img/notfound.svg" width="25%">
-                                                        <br>
-                                                        <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">Nous n\'avons trouvé aucun résultat correspondant à vos critères !</p>
-                                                        <a class="non-style-link" href="schedule.php"><button class="login-btn btn-primary-soft btn" style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Afficher toutes les séances &nbsp;</button>
+                                                        <img src="../img/notfound.svg" width="25%"><br>
+                                                        <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">No Upcoming Sessions Found!</p>
+                                                        <a class="non-style-link" href="schedule.php"><button class="login-btn btn-primary-soft btn" style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Show all Sessions &nbsp;</button>
                                                         </a>
                                                         </center>
                                                         <br><br><br><br>
@@ -533,7 +532,7 @@ $unread_query->close();
                                                                 htmlspecialchars(substr($title,0,30))
                                                                 .'</td>
                                                                 <td style="padding:20px;font-size:13px;">
-                                                                '.htmlspecialchars(substr($scheduledate,0,10)).'
+                                                                '.htmlspecialchars($scheduledate).'
                                                                 </td>
                                                                 <td style="text-align:center;">
                                                                     '.htmlspecialchars(substr($scheduletime,0,5)).'
@@ -685,9 +684,9 @@ $unread_query->close();
                     
                     // Show notification alert
                     if (data.count === 1) {
-                        showNotificationAlert('Vous avez ' + data.count + ' nouvelle notification');
+                        showNotificationAlert('You have ' + data.count + ' new notification');
                     } else {
-                        showNotificationAlert('Vous avez ' + data.count + ' nouvelles notifications');
+                        showNotificationAlert('You have ' + data.count + ' new notifications');
                     }
                 }
             })
@@ -722,12 +721,12 @@ $unread_query->close();
     <!-- ADD CHATBOT HERE - Simple inline version -->
     <div id="chat-widget" class="chat-widget hidden">
         <div class="chat-header">
-            <h4>🏥 Assistant DOCTOLINK</h4>
-            <button id="chat-close">×</button>
+            <h4>🏥 DOCTOLINK Assistant</h4>
+            <button id="chat-close" aria-label="Close Chat">×</button>
         </div>
         <div id="chat-messages" class="chat-messages">
-            <div class="message ai-message">
-                Bonjour Dr. <?php echo htmlspecialchars($username); ?>! Je suis votre assistant DOCTOLINK. Comment puis-je vous aider aujourd'hui ?
+            <div class="message ai-message" role="log">
+                Hello Dr. <?php echo htmlspecialchars($username); ?>! I am your DOCTOLINK assistant. How can I help you today?
             </div>
         </div>
         <div class="chat-input">
@@ -735,8 +734,8 @@ $unread_query->close();
             <button id="chat-send">Envoyer</button>
         </div>
     </div>
-
-    <button id="chat-toggle" class="chat-toggle">💬 Aide IA</button>
+    
+    <button id="chat-toggle" class="chat-toggle">💬 AI Help</button>
 
     <style>
     /* Simple Chatbot Styles */
@@ -752,7 +751,7 @@ $unread_query->close();
         cursor: pointer;
         font-size: 14px;
         z-index: 1000;
-        box-shadow: 0 2px 10px rgba(0,123,255,0.3);
+        box-shadow: 0 2px 10px rgba(0, 123, 255, 0.3);
     }
 
     .chat-widget {
@@ -763,7 +762,7 @@ $unread_query->close();
         height: 450px;
         background: white;
         border: 1px solid #ddd;
-        border-radius: 10px;
+        border-radius: 12px;
         box-shadow: 0 5px 15px rgba(0,0,0,0.3);
         z-index: 1001;
         display: flex;
@@ -777,7 +776,7 @@ $unread_query->close();
     .chat-header {
         background: #007bff;
         color: white;
-        padding: 15px;
+        padding: 12px 15px;
         border-radius: 10px 10px 0 0;
         display: flex;
         justify-content: space-between;
@@ -807,7 +806,7 @@ $unread_query->close();
     .message {
         margin: 10px 0;
         padding: 10px;
-        border-radius: 10px;
+        border-radius: 12px;
         max-width: 80%;
     }
 
@@ -824,7 +823,7 @@ $unread_query->close();
     }
 
     .chat-input {
-        padding: 15px;
+        padding: 12px;
         border-top: 1px solid #ddd;
         display: flex;
         gap: 10px;
@@ -834,7 +833,7 @@ $unread_query->close();
         flex: 1;
         padding: 10px;
         border: 1px solid #ddd;
-        border-radius: 20px;
+        border-radius: 25px;
         outline: none;
     }
 
@@ -843,7 +842,7 @@ $unread_query->close();
         color: white;
         border: none;
         padding: 10px 15px;
-        border-radius: 20px;
+        border-radius: 25px;
         cursor: pointer;
     }
 
@@ -853,7 +852,7 @@ $unread_query->close();
     </style>
 
     <script>
-    // Simple Chatbot JavaScript
+    // Simple Chatbot
     let chatOpen = false;
 
     document.getElementById('chat-toggle').addEventListener('click', function() {
@@ -862,11 +861,11 @@ $unread_query->close();
         
         if (chatOpen) {
             widget.classList.add('hidden');
-            button.textContent = '💬 Aide IA';
+            button.textContent = '💬 AI Help';
             chatOpen = false;
         } else {
             widget.classList.remove('hidden');
-            button.textContent = '💬 Fermer';
+            button.textContent = '💬 Close';
             chatOpen = true;
             document.getElementById('chat-input').focus();
         }
@@ -874,7 +873,7 @@ $unread_query->close();
 
     document.getElementById('chat-close').addEventListener('click', function() {
         document.getElementById('chat-widget').classList.add('hidden');
-        document.getElementById('chat-toggle').textContent = '💬 Aide IA';
+        document.getElementById('chat-toggle').textContent = '💬 AI Help';
         chatOpen = false;
     });
 
@@ -914,20 +913,20 @@ $unread_query->close();
     function getAIResponse(message) {
         const msg = message.toLowerCase();
         
-        if (msg.includes('rendez-vous') || msg.includes('reservations')) {
-            return 'Vous pouvez consulter vos rendez-vous en cliquant sur "Mes rendez-vous" dans le menu. Voulez-vous de l\'aide sur un rendez-vous spécifique ?';
+        if (msg.includes('appointment') || msg.includes('booking')) {
+            return 'You can view your appointments by clicking on "My Appointments" in the menu. Do you need help with a specific appointment?';
         }
-        if (msg.includes('patient') || msg.includes('patients')) {
-            return 'Vous pouvez voir tous vos patients dans la section "Mes patients". Cela montre les patients qui vous sont assignés.';
+        if (msg.includes('patient')) {
+            return 'You can see all your patients in the "My Patients" section. This shows the patients assigned to you.';
         }
-        if (msg.includes('mes séances') || msg.includes('session')) {
-            return 'Vos prochaines séances sont affichées sur ce tableau de bord. Consultez "Mes séances" pour gérer l\'ensemble de votre planning.';
+        if (msg.includes('session') || msg.includes('schedule')) {
+            return 'Your upcoming sessions are displayed on this dashboard. Check "My Sessions" to manage your entire schedule.';
         }
-        if (msg.includes('salut') || msg.includes('hello') || msg.includes('bonjour')) {
-            return 'Bonjour Docteur ! Je suis là pour vous aider à naviguer dans DOCTOLINK et répondre à vos questions sur votre pratique.';
+        if (msg.includes('hi') || msg.includes('hello')) {
+            return 'Hello Doctor! I am here to help you navigate DOCTOLINK and answer your questions about your practice.';
         }
         
-        return 'Merci pour votre question ! Je peux vous aider avec les rendez-vous, la gestion des patients, le planning et la navigation dans le système. Que souhaitez-vous savoir ?';
+        return 'Thank you for your question! I can help you with appointments, patient management, scheduling, and navigating the system. What would you like to know?';
     }
     </script>
 </body>

@@ -164,62 +164,62 @@ CREATE TABLE IF NOT EXISTS `specialties` (
 --
 
 INSERT INTO `specialties` (`id`, `sname`) VALUES
-(1, 'Médecine d\'urgence et des accidents'),
-(2, 'Allergologie'),
-(3, 'Anesthésie'),
-(4, 'Hématologie biologique'),
-(5, 'Cardiologie'),
-(6, 'Psychiatrie infantile'),
-(7, 'Biologie clinique'),
-(8, 'Chimie clinique'),
-(9, 'Neurophysiologie clinique'),
-(10, 'Radiologie clinique'),
-(11, 'Chirurgie dentaire, orale et maxillo-faciale'),
-(12, 'Dermato-vénéréologie'),
-(13, 'Dermatologie'),
-(14, 'Endocrinologie'),
-(15, 'Chirurgie gastro-entérologique'),
-(16, 'Gastro-entérologie'),
-(17, 'Hématologie générale'),
-(18, 'Médecine générale'),
-(19, 'Chirurgie générale'),
-(20, 'Gériatrie'),
-(21, 'Immunologie'),
-(22, 'Maladies infectieuses'),
-(23, 'Médecine interne'),
-(24, 'Médecine de laboratoire'),
-(25, 'Chirurgie maxillo-faciale'),
-(26, 'Microbiologie'),
-(27, 'Néphrologie'),
-(28, 'Neuro-psychiatrie'),
-(29, 'Neurologie'),
-(30, 'Neurochirurgie'),
-(31, 'Médecine nucléaire'),
-(32, 'Obstétrique et gynécologie'),
-(33, 'Médecine du travail'),
-(34, 'Ophtalmologie'),
-(35, 'Orthopédie'),
-(36, 'Oto-rhino-laryngologie'),
-(37, 'Chirurgie pédiatrique'),
-(38, 'Pédiatrie'),
-(39, 'Pathologie'),
-(40, 'Pharmacologie'),
-(41, 'Médecine physique et réadaptation'),
-(42, 'Chirurgie plastique'),
-(43, 'Médecine podiatrique'),
-(44, 'Chirurgie podiatrique'),
-(45, 'Psychiatrie'),
-(46, 'Santé publique et médecine préventive'),
-(47, 'Radiologie'),
-(48, 'Radiothérapie'),
-(49, 'Médecine respiratoire'),
-(50, 'Rhumatologie'),
-(51, 'Stomatologie'),
-(52, 'Chirurgie thoracique'),
-(53, 'Médecine tropicale'),
-(54, 'Urologie'),
-(55, 'Chirurgie vasculaire'),
-(56, 'Vénéréologie');
+(1, 'Accident and emergency medicine'),
+(2, 'Allergology'),
+(3, 'Anesthetics'),
+(4, 'Biological hematology'),
+(5, 'Cardiology'),
+(6, 'Child psychiatry'),
+(7, 'Clinical biology'),
+(8, 'Clinical chemistry'),
+(9, 'Clinical neurophysiology'),
+(10, 'Clinical radiology'),
+(11, 'Dental, oral and maxillo-facial surgery'),
+(12, 'Dermato-venerology'),
+(13, 'Dermatology'),
+(14, 'Endocrinology'),
+(15, 'Gastro-enterologic surgery'),
+(16, 'Gastroenterology'),
+(17, 'General hematology'),
+(18, 'General Practice'),
+(19, 'General surgery'),
+(20, 'Geriatrics'),
+(21, 'Immunology'),
+(22, 'Infectious diseases'),
+(23, 'Internal medicine'),
+(24, 'Laboratory medicine'),
+(25, 'Maxillo-facial surgery'),
+(26, 'Microbiology'),
+(27, 'Nephrology'),
+(28, 'Neuro-psychiatry'),
+(29, 'Neurology'),
+(30, 'Neurosurgery'),
+(31, 'Nuclear medicine'),
+(32, 'Obstetrics and gynecology'),
+(33, 'Occupational medicine'),
+(34, 'Ophthalmology'),
+(35, 'Orthopedics'),
+(36, 'Otorhinolaryngology'),
+(37, 'Pediatric surgery'),
+(38, 'Pediatrics'),
+(39, 'Pathology'),
+(40, 'Pharmacology'),
+(41, 'Physical medicine and rehabilitation'),
+(42, 'Plastic surgery'),
+(43, 'Podiatric Medicine'),
+(44, 'Podiatric Surgery'),
+(45, 'Psychiatry'),
+(46, 'Public health and Preventive Medicine'),
+(47, 'Radiology'),
+(48, 'Radiotherapy'),
+(49, 'Respiratory medicine'),
+(50, 'Rheumatology'),
+(51, 'Stomatology'),
+(52, 'Thoracic surgery'),
+(53, 'Tropical medicine'),
+(54, 'Urology'),
+(55, 'Vascular surgery'),
+(56, 'Venereology');
 
 -- --------------------------------------------------------
 
@@ -381,48 +381,48 @@ INSERT INTO `appointment` (`pid`, `apponum`, `scheduleid`, `appodate`, `start_ti
 
 -- Insert sample prescriptions (using valid appointment IDs from above)
 INSERT INTO `prescriptions` (`patient_id`, `doctor_id`, `appointment_id`, `prescription_date`, `medication_name`, `dosage`, `frequency`, `duration`, `instructions`, `status`) VALUES
-(1, 1, 1, CURDATE(), 'Paracétamol', '500mg', '3 fois par jour', '5 jours', 'Prendre après les repas', 'active'),
-(2, 2, 4, CURDATE(), 'Amoxicilline', '1g', '2 fois par jour', '7 jours', 'Prendre avec un grand verre d''eau', 'active'),
-(3, 3, 8, DATE_SUB(CURDATE(), INTERVAL 1 DAY), 'Ibuprofène', '400mg', '2 fois par jour', '3 jours', 'En cas de douleur seulement', 'completed');
+(1, 1, 1, CURDATE(), 'Paracetamol', '500mg', '3 times a day', '5 days', 'Take after meals', 'active'),
+(2, 2, 4, CURDATE(), 'Amoxicillin', '1g', '2 times a day', '7 days', 'Take with a large glass of water', 'active'),
+(3, 3, 8, DATE_SUB(CURDATE(), INTERVAL 1 DAY), 'Ibuprofen', '400mg', '2 times a day', '3 days', 'Only in case of pain', 'completed');
 
 -- Insert sample medical notes
 INSERT INTO `medical_notes` (`patient_id`, `doctor_id`, `appointment_id`, `note_date`, `note_type`, `note_text`) VALUES
-(1, 1, 1, CURDATE(), 'diagnosis', 'Patient présente des symptômes de fièvre et maux de tête. Température: 38.5°C.'),
-(2, 2, 4, CURDATE(), 'treatment', 'Traitement antibiotique prescrit pour infection bactérienne suspectée.'),
-(3, 3, 8, DATE_SUB(CURDATE(), INTERVAL 1 DAY), 'follow_up', 'Contrôle dans 2 semaines pour évaluation du traitement.');
+(1, 1, 1, CURDATE(), 'diagnosis', 'Patient presents with symptoms of fever and headache. Temperature: 38.5°C.'),
+(2, 2, 4, CURDATE(), 'treatment', 'Antibiotic treatment prescribed for suspected bacterial infection.'),
+(3, 3, 8, DATE_SUB(CURDATE(), INTERVAL 1 DAY), 'follow_up', 'Follow-up in 2 weeks to evaluate treatment.');
 
 -- Insert sample notifications (separated by user type)
 -- Patient notifications
 INSERT INTO `notifications` (`user_id`, `user_type`, `title`, `message`, `type`, `related_id`, `priority`) VALUES
-('1', 'patient', 'Rendez-vous confirmé', 'Votre rendez-vous avec Dr. Jean Dupont est confirmé pour aujourd''hui à 09:00.', 'appointment', 1, 'medium'),
-('1', 'patient', 'Ordonnance disponible', 'Votre ordonnance est prête à être récupérée.', 'prescription', 1, 'medium'),
-('2', 'patient', 'Rappel de rendez-vous', 'Vous avez un rendez-vous demain à 08:00 avec Dr. Martin Ngassa.', 'reminder', 4, 'low'),
-('2', 'patient', 'Note médicale ajoutée', 'Le Dr. Martin Ngassa a ajouté une nouvelle note à votre dossier médical.', 'medical_note', NULL, 'medium'),
-('3', 'patient', 'Rendez-vous annulé', 'Votre rendez-vous du 15/06/2022 a été annulé.', 'appointment', 16, 'high'),
-('4', 'patient', 'Rappel de consultation', 'N''oubliez pas votre consultation de suivi dans 3 jours.', 'reminder', NULL, 'low'),
-('5', 'patient', 'Prescription renouvelée', 'Votre prescription a été renouvelée pour 30 jours supplémentaires.', 'prescription', 3, 'medium');
+('1', 'patient', 'Appointment Confirmed', 'Your appointment with Dr. Jean Dupont is confirmed for today at 09:00.', 'appointment', 1, 'medium'),
+('1', 'patient', 'Prescription Ready', 'Your prescription is ready for pickup.', 'prescription', 1, 'medium'),
+('2', 'patient', 'Appointment Reminder', 'You have an appointment tomorrow at 08:00 with Dr. Martin Ngassa.', 'reminder', 4, 'low'),
+('2', 'patient', 'Medical Note Added', 'Dr. Martin Ngassa has added a new note to your medical record.', 'medical_note', NULL, 'medium'),
+('3', 'patient', 'Appointment Cancelled', 'Your appointment on 2022-06-15 has been cancelled.', 'appointment', 16, 'high'),
+('4', 'patient', 'Follow-up Reminder', 'Don''t forget your follow-up consultation in 3 days.', 'reminder', NULL, 'low'),
+('5', 'patient', 'Prescription Renewed', 'Your prescription has been renewed for an additional 30 days.', 'prescription', 3, 'medium');
 
 -- Doctor notifications
 INSERT INTO `notifications` (`user_id`, `user_type`, `title`, `message`, `type`, `related_id`, `priority`) VALUES
-('1', 'doctor', 'Nouveau rendez-vous', 'Marie Mbarga a pris rendez-vous pour aujourd''hui à 09:00.', 'appointment', 1, 'low'),
-('1', 'doctor', 'Consultation à venir', 'Vous avez une consultation avec Pierre Nkodo dans 15 minutes.', 'reminder', 3, 'medium'),
-('2', 'doctor', 'Patient en attente', 'Hashen Udara est en salle d''attente pour son rendez-vous de 08:00.', 'appointment', 4, 'low'),
-('2', 'doctor', 'Prescription à signer', 'Une prescription nécessite votre signature électronique.', 'prescription', 2, 'medium'),
-('3', 'doctor', 'Annulation de rendez-vous', 'Bernard Tchouta a annulé son rendez-vous de demain.', 'appointment', 8, 'low'),
-('4', 'doctor', 'Nouvelle demande de rendez-vous', 'Une nouvelle demande de rendez-vous en dermatologie a été reçue.', 'appointment', NULL, 'low'),
-('5', 'doctor', 'Rappel de réunion', 'Réunion du personnel médical demain à 14:00 dans la salle de conférence.', 'system', NULL, 'medium');
+('1', 'doctor', 'New Appointment', 'Marie Mbarga has booked an appointment for today at 09:00.', 'appointment', 1, 'low'),
+('1', 'doctor', 'Upcoming Consultation', 'You have a consultation with Pierre Nkodo in 15 minutes.', 'reminder', 3, 'medium'),
+('2', 'doctor', 'Patient Waiting', 'Hashen Udara is in the waiting room for his 08:00 appointment.', 'appointment', 4, 'low'),
+('2', 'doctor', 'Prescription to Sign', 'A prescription requires your electronic signature.', 'prescription', 2, 'medium'),
+('3', 'doctor', 'Appointment Cancellation', 'Bernard Tchouta has cancelled his appointment for tomorrow.', 'appointment', 8, 'low'),
+('4', 'doctor', 'New Appointment Request', 'A new appointment request in dermatology has been received.', 'appointment', NULL, 'low'),
+('5', 'doctor', 'Meeting Reminder', 'Medical staff meeting tomorrow at 2:00 PM in the conference room.', 'system', NULL, 'medium');
 
 -- Admin notifications
 INSERT INTO `notifications` (`user_id`, `user_type`, `title`, `message`, `type`, `related_id`, `priority`) VALUES
-('admin@edoc.com', 'admin', 'Système mis à jour', 'Le système a été mis à jour avec de nouvelles fonctionnalités.', 'system', NULL, 'low'),
-('admin@edoc.com', 'admin', 'Rapport mensuel', 'Le rapport d''activité du mois est disponible dans votre espace.', 'system', NULL, 'medium'),
-('admin@edoc.com', 'admin', 'Nouveau médecin inscrit', 'Un nouveau médecin s''est inscrit sur la plateforme et attend validation.', 'system', NULL, 'high');
+('admin@edoc.com', 'admin', 'System Updated', 'The system has been updated with new features.', 'system', NULL, 'low'),
+('admin@edoc.com', 'admin', 'Monthly Report', 'The monthly activity report is available in your space.', 'system', NULL, 'medium'),
+('admin@edoc.com', 'admin', 'New Doctor Registered', 'A new doctor has registered on the platform and is awaiting validation.', 'system', NULL, 'high');
 
 -- General notifications for all users
 INSERT INTO `notifications` (`user_id`, `user_type`, `title`, `message`, `type`, `related_id`, `priority`) VALUES
-('all', 'all', 'Maintenance planifiée', 'Une maintenance système est prévue ce weekend. Le système pourrait être indisponible pendant 2 heures.', 'system', NULL, 'medium'),
-('all', 'all', 'Nouvelles fonctionnalités', 'Découvrez les nouvelles fonctionnalités ajoutées à la plateforme eDoc.', 'system', NULL, 'low'),
-('all', 'all', 'Fermeture exceptionnelle', 'La clinique sera exceptionnellement fermée le vendredi 30 juin pour formation du personnel.', 'system', NULL, 'high');
+('all', 'all', 'Scheduled Maintenance', 'System maintenance is scheduled for this weekend. The system may be unavailable for 2 hours.', 'system', NULL, 'medium'),
+('all', 'all', 'New Features', 'Discover the new features added to the eDoc platform.', 'system', NULL, 'low'),
+('all', 'all', 'Exceptional Closure', 'The clinic will be exceptionally closed on Friday, June 30 for staff training.', 'system', NULL, 'high');
 
 -- --------------------------------------------------------
 
@@ -652,14 +652,14 @@ BEGIN
         
         -- Create a notification for the patient
         INSERT INTO notifications (user_id, user_type, title, message, type, related_id)
-        SELECT 
+        SELECT
             pid, 
             'patient', 
-            'Consultation terminée', 
-            CONCAT('Votre consultation avec le Dr. ', 
+            'Consultation Completed',
+            CONCAT('Your consultation with Dr. ',
                    (SELECT docname FROM doctor WHERE docid = 
                     (SELECT docid FROM schedule WHERE scheduleid = NEW.scheduleid)),
-                   ' est maintenant terminée.'),
+                   ' is now complete.'),
             'appointment',
             NEW.appoid
         FROM appointment 

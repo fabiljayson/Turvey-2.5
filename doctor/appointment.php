@@ -299,12 +299,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['filter']) && !empty($
     </style>
 </head>
 <body>
-    <div class="container">
+    <div class="container-fluid">
         <div class="menu">
         <table class="menu-container" border="0">
                 <tr>
                     <td style="padding:10px" colspan="2">
-                        <table border="0" class="profile-container">
+                        <table class="profile-container" border="0">
                             <tr>
                                 <td width="30%" style="padding-left:20px" >
                                     <img src="../img/user.png" alt="" width="100%" style="border-radius:50%">
@@ -316,36 +316,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['filter']) && !empty($
                             </tr>
                             <tr>
                                 <td colspan="2">
-                                    <a href="../logout.php" ><input type="button" value="Se déconnecter" class="logout-btn btn-primary-soft btn"></a>
+                                    <a href="../logout.php" ><input type="button" value="Log out" class="logout-btn btn-primary-soft btn"></a>
                                 </td>
                             </tr>
                     </table>
                     </td>
                 </tr>
                 <tr class="menu-row" >
-                    <td class="menu-btn menu-icon-dashbord " >
-                        <a href="index.php" class="non-style-link-menu "><div><p class="menu-text">Tableau de bord</p></a></div></a>
+                    <td class="menu-btn menu-icon-dashbord" >
+                        <a href="index.php" class="non-style-link-menu"><div><p class="menu-text">Dashboard</p></a></div>
                     </td>
                 </tr>
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-appoinment  menu-active menu-icon-appoinment-active">
-                        <a href="appointment.php" class="non-style-link-menu non-style-link-menu-active"><div><p class="menu-text">Mes Rendez-vous</p></a></div>
+                        <a href="appointment.php" class="non-style-link-menu non-style-link-menu-active"><div><p class="menu-text">My Appointments</p></a></div>
                     </td>
                 </tr>
                 
                 <tr class="menu-row" >
                     <td class="menu-btn menu-icon-session">
-                        <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">Mes Séances</p></div></a>
+                        <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">My Sessions</p></div></a>
                     </td>
                 </tr>
                 <tr class="menu-row" >
                     <td class="menu-btn menu-icon-patient">
-                        <a href="patient.php" class="non-style-link-menu"><div><p class="menu-text">Mes Patients</p></a></div>
+                        <a href="patient.php" class="non-style-link-menu"><div><p class="menu-text">My Patients</p></a></div>
                     </td>
                 </tr>
                 <tr class="menu-row" >
                     <td class="menu-btn menu-icon-settings">
-                        <a href="settings.php" class="non-style-link-menu"><div><p class="menu-text">Paramètres</p></a></div>
+                        <a href="settings.php" class="non-style-link-menu"><div><p class="menu-text">Settings</p></a></div>
                     </td>
                 </tr>
                 
@@ -355,15 +355,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['filter']) && !empty($
             <table border="0" width="100%" style=" border-spacing: 0;margin:0;padding:0;margin-top:25px; ">
                 <tr >
                     <td width="13%" >
-                    <a href="appointment.php" ><button  class="login-btn btn-primary-soft btn btn-icon-back"  style="padding-top:11px;padding-bottom:11px;margin-left:20px;width:125px"><font class="tn-in-text">Retour</font></button></a>
+                    <a href="appointment.php" ><button  class="login-btn btn-primary-soft btn btn-icon-back"  style="padding-top:11px;padding-bottom:11px;margin-left:20px;width:125px"><font class="tn-in-text">Back</font></button></a>
                     </td>
                     <td>
-                        <p style="font-size: 23px;padding-left:12px;font-weight: 600;">Gestionnaire de Rendez-vous</p>
+                        <p style="font-size: 23px;padding-left:12px;font-weight: 600;">Appointment Manager</p>
                                            
                     </td>
                     <td width="15%">
                         <p style="font-size: 14px;color: rgb(119, 119, 119);padding: 0;margin: 0;text-align: right;">
-                            Date d'aujourd'hui
+                            Today's Date
                         </p>
                         <p class="heading-sub12" style="padding: 0;margin: 0;">
                             <?php echo $currentDate; ?>
@@ -377,7 +377,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['filter']) && !empty($
                 <tr>
                     <td colspan="4" style="padding-top:10px;width: 100%;" >
                     
-                        <p class="heading-main12" style="margin-left: 45px;font-size:18px;color:rgb(49, 49, 49)">Mes Rendez-vous (<?php echo $total_appointments; ?>)</p>
+                        <p class="heading-main12" style="margin-left: 45px;font-size:18px;color:rgb(49, 49, 49)">My Appointments (<?php echo $total_appointments; ?>)</p>
                     </td>
                     
                 </tr>
@@ -398,11 +398,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['filter']) && !empty($
                         </td>
                         
                     <td width="12%">
-                        <input type="submit"  name="filter" value=" Filtrer" class=" btn-primary-soft btn button-icon btn-filter"  style="padding: 15px; margin :0;width:100%">
+                        <input type="submit"  name="filter" value=" Filter" class=" btn-primary-soft btn button-icon btn-filter"  style="padding: 15px; margin :0;width:100%">
                         </form>
                     </td>
                     <td width="12%">
-                        <a href="appointment.php" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-filter"  style="padding: 15px; margin :0;width:100%">Réinitialiser</button></a>
+                        <a href="appointment.php" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-filter"  style="padding: 15px; margin :0;width:100%">Reset</button></a>
                     </td>
                     </tr>
                             </table>
@@ -419,17 +419,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['filter']) && !empty($
                         <div class="call-button-container">
                             <?php if ($callStarted): ?>
                                 <button class="call-button call-started" id="video-call-button">
-                                    <i class="fas fa-phone"></i> Rejoindre la consultation en cours
+                                    <i class="fas fa-phone"></i> Join Ongoing Consultation
                                 </button>
                                 <p style="margin-top: 10px; color: #28a745;">
-                                    <i class="fas fa-info-circle"></i> <?php echo htmlspecialchars($activeAppointmentData['pname']); ?> a déjà rejoint la consultation
+                                    <i class="fas fa-info-circle"></i> <?php echo htmlspecialchars($activeAppointmentData['pname']); ?> has already joined the consultation
                                 </p>
                             <?php else: ?>
                                 <button class="call-button" id="video-call-button">
-                                    <i class="fas fa-video"></i> Démarrer la consultation
+                                    <i class="fas fa-video"></i> Start Consultation
                                 </button>
                                 <p style="margin-top: 10px; color: #4a6bdf;">
-                                    <i class="fas fa-info-circle"></i> Consultation avec <?php echo htmlspecialchars($activeAppointmentData['pname']); ?> disponible
+                                    <i class="fas fa-info-circle"></i> Consultation with <?php echo htmlspecialchars($activeAppointmentData['pname']); ?> is available
                                 </p>
                             <?php endif; ?>
                         </div>
@@ -440,10 +440,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['filter']) && !empty($
                     <td colspan="4">
                         <div class="call-button-container">
                             <button class="call-button" disabled>
-                                <i class="fas fa-video"></i> Consultation non disponible
+                                <i class="fas fa-video"></i> Consultation Not Available
                             </button>
                             <p style="margin-top: 10px; color: #666;">
-                                <i class="fas fa-info-circle"></i> L'appel vidéo sera disponible 5 minutes avant le rendez-vous
+                                <i class="fas fa-info-circle"></i> The video call will be available 5 minutes before the appointment
                             </p>
                         </div>
                     </td>
@@ -483,22 +483,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['filter']) && !empty($
                         <thead>
                         <tr>
                                 <th class="table-headin">
-                                    Nom du patient
+                                    Patient Name
                                 </th>
                                 <th class="table-headin">
-                                    Numéro de rendez-vous
+                                    Appointment Number
                                 </th>
                                 <th class="table-headin">
-                                    Titre de la séance
+                                    Session Title
                                 </th>
                                 <th class="table-headin">
-                                    Date et heure de la séance
+                                    Session Date & Time
                                 </th>
                                 <th class="table-headin">
-                                    Date du rendez-vous
+                                    Appointment Date
                                 </th>
                                 <th class="table-headin">
-                                    Statut
+                                    Status
                                 </th>
                                 <th class="table-headin">
                                     Actions
@@ -516,8 +516,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['filter']) && !empty($
                                     <img src="../img/notfound.svg" width="25%">
                                     
                                     <br>
-                                    <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">Nous n\'avons trouvé aucun résultat correspondant à vos mots-clés !</p>
-                                    <a class="non-style-link" href="appointment.php"><button  class="login-btn btn-primary-soft btn"  style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Afficher tous les rendez-vous &nbsp;</font></button>
+                                    <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">We couldnt find any results matching your keywords!</p>
+                                    <a class="non-style-link" href="appointment.php"><button  class="login-btn btn-primary-soft btn"  style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Show all appointments &nbsp;</font></button>
                                     </a>
                                     </center>
                                     <br><br><br><br>
@@ -573,7 +573,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['filter']) && !empty($
                                             
                                             // Prescription button - shown for all statuses but only enabled for completed appointments
                                             $prescriptionDisabled = ($status != 'completed') ? 'disabled' : '';
-                                            $prescriptionTitle = ($status != 'completed') ? 'Prescription disponible seulement pour les rendez-vous terminés' : 'Créer une prescription';
+                                            $prescriptionTitle = ($status != 'completed') ? 'Prescription only available for completed appointments' : 'Create a prescription';
                                             
                                             echo '<a href="create_prescription.php?appoid='.$appoid.'&patient_id='.$patient_id.'&patient_name='.urlencode($pname).'" class="non-style-link" '.($status != 'completed' ? 'onclick="return false;"' : '').'>';
                                             echo '<button class="btn-prescription" '.$prescriptionDisabled.' title="'.$prescriptionTitle.'" style="padding: 8px 15px;">';
@@ -602,9 +602,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['filter']) && !empty($
             <!-- MiroTalk Full Screen Video Conference -->
             <div id="mirotalk-fullscreen" class="mirotalk-fullscreen">
                 <div class="mirotalk-header">
-                    <div class="mirotalk-title">Consultation avec <?php echo $activeAppointment ? htmlspecialchars($activeAppointmentData['pname']) : 'Patient'; ?></div>
+                    <div class="mirotalk-title">Consultation with <?php echo $activeAppointment ? htmlspecialchars($activeAppointmentData['pname']) : 'Patient'; ?></div>
                     <button class="close-call" id="close-call-button">
-                        <i class="fas fa-times"></i> Terminer l'appel
+                        <i class="fas fa-times"></i> End Call
                     </button>
                 </div>
                 <iframe 
@@ -711,13 +711,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['filter']) && !empty($
                         return true;
                     } else {
                         console.error('Failed to update appointment status:', data.error);
-                        showNotification('Erreur lors de la mise à jour du statut', 'error');
+                        showNotification('Error updating status', 'error');
                         return false;
                     }
                 })
                 .catch(err => {
                     console.error('Error updating appointment status:', err);
-                    showNotification('Erreur de connexion', 'error');
+                    showNotification('Connection error', 'error');
                     return false;
                 });
         }
@@ -779,7 +779,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['filter']) && !empty($
                         .then(data => {
                             if (data.success) {
                                 console.log('Call marked as ended');
-                                showNotification('Consultation terminée avec succès. Le statut a été mis à jour.', 'success');
+                                showNotification('Consultation completed successfully. The status has been updated.', 'success');
                                 
                                 // Reload the page to reflect the status change
                                 setTimeout(() => {

@@ -3,7 +3,7 @@
 session_start();
 
 if(isset($_SESSION["user"])){
-    if(($_SESSION["user"])=="" or $_SESSION['usertype']!='p'){ // Vérifie que c'est bien un patient
+    if(($_SESSION["user"])=="" or $_SESSION['usertype']!='p'){ // Check if it's a patient
         header("location: ../login.php");
         exit();
     }else{
@@ -14,7 +14,7 @@ if(isset($_SESSION["user"])){
     exit();
 }
 
-// Importer la base de données
+// Import database
 include("../connection.php");
 
 $sqlmain= "select * from patient where pemail=?";
@@ -26,7 +26,7 @@ $userfetch=$userrow->fetch_assoc();
 $userid= $userfetch["pid"];
 $username=$userfetch["pname"];
 
-// Données pour le tableau de bord
+// Data for the dashboard
 date_default_timezone_set('Africa/Douala');
 $today = date('Y-m-d');
 $patientrow_count = $database->query("select * from patient;");
@@ -34,7 +34,7 @@ $doctorrow_count = $database->query("select * from doctor;");
 $appointmentrow_count = $database->query("select * from appointment where appodate>='$today';");
 $schedulerow_count = $database->query("select * from schedule where scheduledate='$today';");
 
-// Pour la liste de recherche des médecins
+// For the doctor search list
 $list11 = $database->query("select docname,docemail from doctor;");
 
 // Fetch notifications for the patient - FIXED QUERY
@@ -99,7 +99,7 @@ if($table_check && $table_check->num_rows > 0) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -107,7 +107,7 @@ if($table_check && $table_check->num_rows > 0) {
     <link rel="stylesheet" href="../css/animations.css">      
     <link rel="stylesheet" href="../css/main.css">      
     <link rel="stylesheet" href="../css/admin.css">
-    <title>Tableau de bord</title>
+    <title>Dashboard</title>
     <style>
         .dashbord-tables{
             animation: transitionIn-Y-over 0.5s;
@@ -285,7 +285,7 @@ if($table_check && $table_check->num_rows > 0) {
                             </tr>
                             <tr>
                                 <td colspan="2">
-                                    <a href="../logout.php" ><input type="button" value="Se déconnecter" class="logout-btn btn-primary-soft btn"></a>
+                                    <a href="../logout.php" ><input type="button" value="Log out" class="logout-btn btn-primary-soft btn"></a>
                                 </td>
                             </tr>
                         </table>
@@ -293,35 +293,35 @@ if($table_check && $table_check->num_rows > 0) {
                 </tr>
                 <tr class="menu-row" >
                     <td class="menu-btn menu-icon-home menu-active menu-icon-home-active" >
-                        <a href="index.php" class="non-style-link-menu non-style-link-menu-active"><div><p class="menu-text">Accueil</p></a></div></a>
+                        <a href="index.php" class="non-style-link-menu non-style-link-menu-active"><div><p class="menu-text">Home</p></a></div>
                     </td>
                 </tr>
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-doctor">
-                        <a href="doctors.php" class="non-style-link-menu"><div><p class="menu-text">Tous les médecins</p></a></div>
+                        <a href="doctors.php" class="non-style-link-menu"><div><p class="menu-text">All Doctors</p></a></div>
                     </td>
                 </tr>
                 <tr class="menu-row" >
                     <td class="menu-btn menu-icon-session">
-                        <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">Séances programmées</p></div></a>
+                        <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">Scheduled Sessions</p></a></div>
                     </td>
                 </tr>
                 <tr class="menu-row" >
                     <td class="menu-btn menu-icon-appoinment">
-                        <a href="appointment.php" class="non-style-link-menu"><div><p class="menu-text">Mes réservations</p></a></div>
+                        <a href="appointment.php" class="non-style-link-menu"><div><p class="menu-text">My Bookings</p></a></div>
                     </td>
                 </tr>
                 
                 <!-- NEW: Medical Record Option -->
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-medical-record">
-                        <a href="patient_medical_record.php" class="non-style-link-menu"><div><p class="menu-text">Dossier Médical</p></a></div>
+                        <a href="patient_medical_record.php" class="non-style-link-menu"><div><p class="menu-text">Medical Record</p></a></div>
                     </td>
                 </tr>
                 
                 <tr class="menu-row" >
                     <td class="menu-btn menu-icon-settings">
-                        <a href="settings.php" class="non-style-link-menu"><div><p class="menu-text">Paramètres</p></a></div>
+                        <a href="settings.php" class="non-style-link-menu"><div><p class="menu-text">Settings</p></a></div>
                     </td>
                 </tr>
             </table>
@@ -330,12 +330,12 @@ if($table_check && $table_check->num_rows > 0) {
             <table border="0" width="100%" style=" border-spacing: 0;margin:0;padding:0;" >
                 <tr>
                     <td colspan="1" class="nav-bar" >
-                        <p style="font-size: 23px;padding-left:12px;font-weight: 600;margin-left:20px;">Accueil</p>
+                        <p style="font-size: 23px;padding-left:12px;font-weight: 600;margin-left:20px;">Home</p>
                     </td>
                     <td width="25%"></td>
                     <td width="15%">
                         <p style="font-size: 14px;color: rgb(119, 119, 119);padding: 0;margin: 0;text-align: right;">
-                            Date du jour
+                            Today's Date
                         </p>
                         <p class="heading-sub12" style="padding: 0;margin: 0;">
                             <?php echo $today; ?>
@@ -356,7 +356,7 @@ if($table_check && $table_check->num_rows > 0) {
                             <div class="notification-dropdown" id="notificationDropdown">
                                 <div class="notification-header">
                                     <h3>Notifications</h3>
-                                    <button class="mark-all-read" id="markAllRead">Tout marquer comme lu</button>
+                                    <button class="mark-all-read" id="markAllRead">Mark all as read</button>
                                 </div>
                                 <ul class="notification-list">
                                     <?php if (count($notifications) > 0): ?>
@@ -381,11 +381,11 @@ if($table_check && $table_check->num_rows > 0) {
                                             </li>
                                         <?php endforeach; ?>
                                     <?php else: ?>
-                                        <li class="notification-empty">Aucune notification</li>
+                                        <li class="notification-empty">No notifications</li>
                                     <?php endif; ?>
                                 </ul>
                                 <div class="notification-footer">
-                                    <a href="patient_notifications.php" class="view-all-link">Voir toutes les notifications</a>
+                                    <a href="patient_notifications.php" class="view-all-link">View all notifications</a>
                                 </div>
                             </div>
                         </div>
@@ -397,16 +397,15 @@ if($table_check && $table_check->num_rows > 0) {
                             <table class="filter-container doctor-header patient-header" style="border: none;width:95%" border="0" >
                                 <tr>
                                     <td >
-                                        <h3>Bienvenue !</h3>
+                                        <h3>Welcome!</h3>
                                         <h1><?php echo $username ?>.</h1>
-                                        <p>Vous n'avez pas d'idée sur les médecins ? Pas de problème, consultez la section 
-                                            <a href="doctors.php" class="non-style-link"><b>"Tous les médecins"</b></a> ou 
-                                            <a href="schedule.php" class="non-style-link"><b>"Séances"</b></a>.<br>
-                                            Suivez l'historique de vos rendez-vous passés et futurs.<br>Découvrez également l'heure d'arrivée prévue de votre médecin ou consultant médical.<br><br>
+                                        <p>Haven't any idea about doctors? No problem, let's jump to the 
+                                            <a href="doctors.php" class="non-style-link"><b>"All Doctors"</b></a> Section or 
+                                            <a href="schedule.php" class="non-style-link"><b>"Sessions"</b></a>. Track your past and future appointment history.<br>Also, find out the expected arrival time of your doctor or medical consultant.<br><br>
                                         </p>
-                                        <h3>Prendre rendez-vous avec un médecin ici</h3>
+                                        <h3>Channel a Doctor Here</h3>
                                         <form action="schedule.php" method="post" style="display: flex">
-                                            <input type="search" name="search" class="input-text " placeholder="Cherchez un médecin et nous trouverons les séances disponibles" list="doctors" style="width:45%;">&nbsp;&nbsp;
+                                            <input type="search" name="search" class="input-text " placeholder="Search Doctor and We will Find The Session Available" list="doctors" style="width:45%;">&nbsp;&nbsp;
                                             <?php
                                                 echo '<datalist id="doctors">';
                                                 for ($y=0;$y<$list11->num_rows;$y++){
@@ -416,7 +415,7 @@ if($table_check && $table_check->num_rows > 0) {
                                                 };
                                                 echo ' </datalist>';
                                             ?>
-                                            <input type="Submit" value="Rechercher" class="login-btn btn-primary btn" style="padding-left: 25px;padding-right: 25px;padding-top: 10px;padding-bottom: 10px;">
+                                            <input type="Submit" value="Search" class="login-btn btn-primary btn" style="padding-left: 25px;padding-right: 25px;padding-top: 10px;padding-bottom: 10px;">
                                             <br><br>
                                         </form>
                                     </td>
@@ -434,7 +433,7 @@ if($table_check && $table_check->num_rows > 0) {
                                         <table class="filter-container" style="border: none;" border="0">
                                             <tr>
                                                 <td colspan="4">
-                                                    <p style="font-size: 20px;font-weight:600;padding-left: 12px;">Statut</p>
+                                                    <p style="font-size: 20px;font-weight:600;padding-left: 12px;">Status</p>
                                                 </td>
                                             </tr>
                                             <tr>
@@ -445,7 +444,7 @@ if($table_check && $table_check->num_rows > 0) {
                                                                 <?php echo $doctorrow_count->num_rows ?>
                                                             </div><br>
                                                             <div class="h3-dashboard">
-                                                                Tous les médecins &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                All Doctors &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                                             </div>
                                                         </div>
                                                         <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/doctors-hover.svg');"></div>
@@ -458,7 +457,7 @@ if($table_check && $table_check->num_rows > 0) {
                                                                 <?php echo $patientrow_count->num_rows ?>
                                                             </div><br>
                                                             <div class="h3-dashboard">
-                                                                Tous les patients &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                All Patients &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                                             </div>
                                                         </div>
                                                         <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/patients-hover.svg');"></div>
@@ -473,7 +472,7 @@ if($table_check && $table_check->num_rows > 0) {
                                                                 <?php echo $appointmentrow_count->num_rows ?>
                                                             </div><br>
                                                             <div class="h3-dashboard" >
-                                                                Nouvelles réservations &nbsp;&nbsp;
+                                                                New Bookings &nbsp;&nbsp;
                                                             </div>
                                                         </div>
                                                         <div class="btn-icon-back dashboard-icons" style="margin-left: 0px;background-image: url('../img/icons/book-hover.svg');"></div>
@@ -486,7 +485,7 @@ if($table_check && $table_check->num_rows > 0) {
                                                                 <?php echo $schedulerow_count->num_rows ?>
                                                             </div><br>
                                                             <div class="h3-dashboard" style="font-size: 15px">
-                                                                Séances aujourd'hui
+                                                                Today's Sessions
                                                             </div>
                                                         </div>
                                                         <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/session-iceblue.svg');"></div>
@@ -497,23 +496,23 @@ if($table_check && $table_check->num_rows > 0) {
                                     </center>
                                 </td>
                                 <td>
-                                    <p style="font-size: 20px;font-weight:600;padding-left: 40px;" class="anime">Vos prochaines réservations</p>
+                                    <p style="font-size: 20px;font-weight:600;padding-left: 40px;" class="anime">Your Upcoming Bookings</p>
                                     <center>
                                         <div class="abc scroll" style="height: 250px;padding: 0;margin: 0;">
                                             <table width="85%" class="sub-table scrolldown" border="0" >
                                                 <thead>
                                                     <tr>
                                                         <th class="table-headin">
-                                                            Numéro de rendez-vous
+                                                            Appointment Number
                                                         </th>
                                                         <th class="table-headin">
-                                                            Titre de la séance
+                                                            Session Title
                                                         </th>
                                                         <th class="table-headin">
-                                                            Médecin
+                                                            Doctor
                                                         </th>
                                                         <th class="table-headin">
-                                                            Date et heure prévues
+                                                            Scheduled Date & Time
                                                         </th>
                                                     </tr>
                                                 </thead>
@@ -530,8 +529,8 @@ if($table_check && $table_check->num_rows > 0) {
                                                             <center>
                                                             <img src="../img/notfound.svg" width="25%">
                                                             <br>
-                                                            <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">Rien à afficher ici !</p>
-                                                            <a class="non-style-link" href="schedule.php"><button class="login-btn btn-primary-soft btn" style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Prendre rendez-vous &nbsp;</button>
+                                                            <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">Nothing to show here!</p>
+                                                            <a class="non-style-link" href="schedule.php"><button class="login-btn btn-primary-soft btn" style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Channel a Doctor &nbsp;</button>
                                                             </a>
                                                             </center>
                                                             <br><br><br><br>
@@ -581,24 +580,24 @@ if($table_check && $table_check->num_rows > 0) {
     <!-- CHATBOT WIDGET -->
     <div id="chat-widget" class="chat-widget hidden">
         <div class="chat-header">
-            <h4>🏥 DOCTO LINK Assistant IA</h4>
+            <h4>🏥 DOCTO LINK AI Assistant</h4>
             <button id="chat-close">×</button>
         </div>
         <div id="chat-messages" class="chat-messages">
             <div class="message ai-message">
-                Bonjour <?php echo $username; ?> ! Je suis votre assistant DOCTO LINK. Comment puis-je vous aider aujourd'hui ?
-                <br><small><em>Note : Ceci est uniquement à titre informatif. Consultez toujours un professionnel de santé pour des conseils médicaux.</em></small>
+                Hello <?php echo $username; ?>! I am your DOCTO LINK assistant. How can I help you today?
+                <br><small><em>Note: This is for informational purposes only. Always consult a healthcare professional for medical advice.</em></small>
             </div>
         </div>
         <div class="chat-input">
-            <input type="text" id="chat-input" placeholder="Posez-moi une question..." />
-            <button id="chat-send">Envoyer</button>
+            <input type="text" id="chat-input" placeholder="Ask me a question..." />
+            <button id="chat-send">Send</button>
         </div>
     </div>
-    <button id="chat-toggle" class="chat-toggle">💬 Aide IA</button>
+    <button id="chat-toggle" class="chat-toggle">💬 AI Help</button>
 
     <style>
-    /* Styles du chatbot */
+    /* Chatbot Styles */
     .chat-toggle {
         position: fixed;
         bottom: 20px;
@@ -703,35 +702,35 @@ if($table_check && $table_check->num_rows > 0) {
     </style>
 
     <script>
-    // JavaScript Chatbot en français
+    // Chatbot JavaScript
     let chatOpen = false;
     document.getElementById('chat-toggle').addEventListener('click', function() {
         const widget = document.getElementById('chat-widget');
         const button = this;
         if (chatOpen) {
             widget.classList.add('hidden');
-            button.textContent = '💬 Aide IA';
+            button.textContent = '💬 AI Help';
             chatOpen = false;
         } else {
             widget.classList.remove('hidden');
-            button.textContent = '💬 Fermer';
+            button.textContent = '💬 Close';
             chatOpen = true;
             document.getElementById('chat-input').focus();
         }
     });
     document.getElementById('chat-close').addEventListener('click', function() {
         document.getElementById('chat-widget').classList.add('hidden');
-        document.getElementById('chat-toggle').textContent = '💬 Aide IA';
+        document.getElementById('chat-toggle').textContent = '💬 AI Help';
         chatOpen = false;
     });
-    document.getElementById('chat-send').addEventListener('click', envoyerMessage);
+    document.getElementById('chat-send').addEventListener('click', sendMessage);
     document.getElementById('chat-input').addEventListener('keypress', function(e) {
         if (e.key === 'Enter') {
-            envoyerMessage();
+            sendMessage();
         }
     });
 
-    function envoyerMessage() {
+    function sendMessage() {
         const input = document.getElementById('chat-input');
         const message = input.value.trim();
         if (!message) return;
@@ -749,18 +748,18 @@ if($table_check && $table_check->num_rows > 0) {
         .then(response => response.json())
         .then(data => {
             if (data.success) {
-                ajouterMessage(data.response, 'ai');
+                addMessage(data.response, 'ai');
             } else {
-                ajouterMessage('❌ Erreur : ' + (data.error || 'Erreur inconnue du serveur.'), 'ai');
+                addMessage('❌ Error: ' + (data.error || 'Unknown server error.'), 'ai');
             }
         })
         .catch(error => {
-            console.error('Erreur :', error);
-            ajouterMessage('❌ Erreur de connexion. Vérifiez votre internet et réessayez.', 'ai');
+            console.error('Error:', error);
+            addMessage('❌ Connection error. Check your internet and try again.', 'ai');
         });
     }
 
-    function ajouterMessage(text, sender) {
+    function addMessage(text, sender) {
         const messagesDiv = document.getElementById('chat-messages');
         const messageDiv = document.createElement('div');
         messageDiv.className = `message ${sender}-message`;
@@ -818,17 +817,17 @@ if($table_check && $table_check->num_rows > 0) {
                             badge.remove();
                         }
                         
-                        alert('Toutes les notifications ont été marquées comme lues.');
+                        alert('All notifications have been marked as read.');
                     } else {
-                        alert('Erreur: ' + data.message);
+                        alert('Error: ' + data.message);
                     }
                 })
                 .catch(error => {
                     console.error('Error:', error);
-                    alert('Erreur lors du marquage des notifications comme lues.');
+                    alert('Error marking notifications as read.');
                 });
             } else {
-                alert('Aucune notification non lue à marquer.');
+                alert('No unread notifications to mark.');
             }
         });
         
@@ -891,9 +890,9 @@ if($table_check && $table_check->num_rows > 0) {
                     
                     // Show notification alert
                     if (data.count === 1) {
-                        showNotificationAlert('Vous avez ' + data.count + ' nouvelle notification');
+                        showNotificationAlert('You have ' + data.count + ' new notification');
                     } else {
-                        showNotificationAlert('Vous avez ' + data.count + ' nouvelles notifications');
+                        showNotificationAlert('You have ' + data.count + ' new notifications');
                     }
                 }
             })

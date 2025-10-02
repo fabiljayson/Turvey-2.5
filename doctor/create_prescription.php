@@ -57,7 +57,7 @@ if(isset($_POST['submit'])){
         header("Location: medical_record.php?patient_id=" . $patient_id . "&prescription_success=1");
         exit();
     } else {
-        $message = "Erreur(s) lors de la création : " . implode(", ", $errors);
+        $message = "Error(s) during creation: " . implode(", ", $errors);
     }
 }
 ?>
@@ -67,7 +67,7 @@ if(isset($_POST['submit'])){
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Créer une Prescription</title>
+    <title>Create Prescription</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -339,7 +339,7 @@ if(isset($_POST['submit'])){
 <body>
     <div class="container">
         <div class="header">
-            <h2><i class="fas fa-prescription"></i> Créer une Prescription</h2>
+            <h2><i class="fas fa-prescription"></i> Créer une Ordonnance</h2>
             <div class="doctor-info">
                 <div>Dr. <?php echo $username; ?></div>
                 <div><?php echo date('d/m/Y'); ?></div>
@@ -355,7 +355,7 @@ if(isset($_POST['submit'])){
         <form method="POST" id="prescriptionForm">
             <div class="form-section">
                 <div class="section-title">
-                    <i class="fas fa-user-injured"></i> Informations Patient
+                    <i class="fas fa-user-injured"></i> Informations du Patient
                 </div>
                 
                 <div class="form-group">
@@ -375,7 +375,7 @@ if(isset($_POST['submit'])){
                 </div>
                 
                 <div class="form-group appointment-select" id="appointmentSelect">
-                    <label for="appointment_id">Associer à un rendez-vous (optionnel) :</label>
+                    <label for="appointment_id">Lier à un rendez-vous (optionnel) :</label>
                     <select name="appointment_id" id="appointment_id">
                         <option value="">Aucun rendez-vous</option>
                     </select>
@@ -386,21 +386,21 @@ if(isset($_POST['submit'])){
                 <div class="section-title">
                     <i class="fas fa-pills"></i> Médicaments Prescrits
                 </div>
-                
+
                 <div id="medicationsContainer">
                     <div class="medication-row">
                         <div class="medication-name">
-                            <label>Médicament</label>
-                            <input type="text" name="medication_name[]" placeholder="Nom du médicament" required>
+                            <label>Medication</label>
+                            <input type="text" name="medication_name[]" placeholder="Medication name" required>
                         </div>
                         
                         <div class="medication-dosage">
                             <label>Dosage</label>
-                            <input type="text" name="dosage[]" placeholder="ex: 500mg" required>
+                            <input type="text" name="dosage[]" placeholder="e.g., 500mg" required>
                         </div>
                         
                         <div class="medication-frequency">
-                            <label>Fréquence</label>
+                            <label>Frequency</label>
                             <select name="frequency[]" required>
                                 <option value="">Sélectionner</option>
                                 <option value="1 fois par jour">1 fois par jour</option>
@@ -413,7 +413,7 @@ if(isset($_POST['submit'])){
                         </div>
                         
                         <div class="medication-duration">
-                            <label>Durée</label>
+                            <label>Duration</label>
                             <input type="text" name="duration[]" placeholder="ex: 7 jours" required>
                         </div>
                         
@@ -435,7 +435,7 @@ if(isset($_POST['submit'])){
             
             <div class="form-section">
                 <div class="section-title">
-                    <i class="fas fa-stethoscope"></i> Notes et Observations du Médecin
+                    <i class="fas fa-stethoscope"></i> Doctor's Notes and Observations
                 </div>
                 
                 <div class="form-group doctor-notes">
@@ -450,11 +450,11 @@ if(isset($_POST['submit'])){
                 </div>
                 
                 <div class="form-group">
-                    <label>Signature électronique</label>
+                    <label>Signature Électronique</label>
                     <div>Dr. <?php echo $username; ?></div>
                     <div class="signature-pad" style="padding: 15px; margin-top: 10px;">
                         <div style="border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 10px;">
-                            Signature numérique
+                            Digital Signature
                         </div>
                         <div><?php echo date('d/m/Y à H:i'); ?></div>
                     </div>
@@ -474,7 +474,7 @@ if(isset($_POST['submit'])){
                     </button>
                     
                     <button type="submit" name="submit" class="btn btn-primary">
-                        <i class="fas fa-check"></i> Enregistrer la prescription
+                        <i class="fas fa-check"></i> Enregistrer l'ordonnance
                     </button>
                 </div>
             </div>
@@ -517,7 +517,7 @@ if(isset($_POST['submit'])){
                     div.className = 'patient-result';
                     div.innerHTML = `
                         <strong>${patient.pname}</strong><br>
-                        <small>${patient.pemail || 'Email non renseigné'} | ${patient.tel || 'Téléphone non renseigné'}</small>
+                        <small>${patient.pemail || 'Email non fourni'} | ${patient.tel || 'Téléphone non fourni'}</small>
                     `;
                     div.addEventListener('click', () => {
                         selectPatient(patient);
@@ -536,9 +536,9 @@ if(isset($_POST['submit'])){
             
             // Display patient info
             patientDetails.innerHTML = `
-                <p><strong>Nom:</strong> ${patient.pname}</p>
-                <p><strong>Email:</strong> ${patient.pemail || 'Non renseigné'}</p>
-                <p><strong>Téléphone:</strong> ${patient.tel || 'Non renseigné'}</p>
+                <p><strong>Nom :</strong> ${patient.pname}</p>
+                <p><strong>Email :</strong> ${patient.pemail || 'Non fourni'}</p>
+                <p><strong>Téléphone :</strong> ${patient.tel || 'Non fourni'}</p>
             `;
             patientInfo.style.display = 'block';
             
@@ -563,7 +563,7 @@ if(isset($_POST['submit'])){
                             const option = document.createElement('option');
                             option.value = app.appoid;
                             const date = new Date(app.appodate).toLocaleDateString();
-                            option.textContent = `${date} - ${app.appotime} ${app.title ? `(${app.title})` : ''}`;
+                            option.textContent = `${date} - ${app.start_time.substring(0,5)} ${app.title ? `(${app.title})` : ''}`;
                             appointmentDropdown.appendChild(option);
                         });
                     } else {
@@ -572,7 +572,7 @@ if(isset($_POST['submit'])){
                 })
                 .catch(error => {
                     console.error('Error loading appointments:', error);
-                    appointmentDropdown.innerHTML = '<option value="">Erreur de chargement</option>';
+                    appointmentDropdown.innerHTML = '<option value="">Loading error</option>';
                 });
         }
         
@@ -634,7 +634,7 @@ if(isset($_POST['submit'])){
                 if (document.querySelectorAll('.medication-row').length > 1) {
                     newRow.remove();
                 } else {
-                    alert('Vous devez avoir au moins un médicament dans la prescription.');
+                    alert('Vous devez avoir au moins un médicament dans l\'ordonnance.');
                 }
             });
         });
@@ -645,7 +645,7 @@ if(isset($_POST['submit'])){
                 if (document.querySelectorAll('.medication-row').length > 1) {
                     this.closest('.medication-row').remove();
                 } else {
-                    alert('Vous devez avoir au moins un médicament dans la prescription.');
+                    alert('Vous devez avoir au moins un médicament dans l\'ordonnance.');
                 }
             });
         });
@@ -671,7 +671,7 @@ if(isset($_POST['submit'])){
             });
             
             if (!hasMedication) {
-                alert('Veuillez ajouter au moins un médicament à la prescription.');
+                alert('Veuillez ajouter au moins un médicament à l\'ordonnance.');
                 valid = false;
             }
             

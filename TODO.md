@@ -1,23 +1,84 @@
-# TODO - Polish UIs for Doctors Management Pages
+# Project Files Checklist
 
-## Steps to Complete
+This is a list of all the files in the project. You can use this to track reviews, updates, or other tasks.
+Translate all this file's UI from French to English
 
-- [ ] Analyze and update doctor/doctors.php UI:
-  - Improve table styling: borders, hover effects, alternating row colors, spacing
-  - Enhance buttons: consistent size, hover effects, icon alignment, colors
-  - Modernize forms: convert table-based forms to div-based layouts, add validation styles
-  - Add responsiveness: media queries, flexbox improvements
-  - Standardize spacing, colors, fonts, and French text consistency
-  - Add modern touches: shadows, gradients, typography improvements
-  - Improve accessibility: contrast, ARIA labels
+## Core
+- [x] `c:\wamp64\www\Turvey-2.5\logout.php`
+- [x] `c:\wamp64\www\Turvey-2.5\SQL_Database_edoc.sql`
 
-- [ ] Analyze and update admin/doctors.php UI with similar improvements as above
+## CSS
+- [x] `c:\wamp64\www\Turvey-2.5\css\admin.css`
+- [x] `c:\wamp64\www\Turvey-2.5\css\animations.css`
+- [x] `c:\wamp64\www\Turvey-2.5\css\main.css`
 
-- [ ] Review and update CSS files (css/main.css, css/admin.css) if needed to support UI improvements
+## Images
+- [x] `c:\wamp64\www\Turvey-2.5\img\notfound.svg`
 
-- [ ] Test updated pages for functionality and appearance
-- [ ] Verify no breaking changes in PHP logic
+## Doctor-facing Files
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\appointment.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\check_appointments.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\check_appointment_time_doctor.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\check_call_status.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\check_new_notifications.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\create_prescription.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\delete-appointment.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\delete-session.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\doctors.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\edit-doc.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\get_notifications.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\get_patient_appointments.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\index.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\mark_notification_read.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\mark_notifications_read.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\medical_record.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\notifications.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\patient.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\schedule.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\settings.php`
+- [x] `c:\wamp64\www\Turvey-2.5\doctor\update_appointment_status.php`
 
-## Notes
-- Changes should maintain existing functionality
-- Focus on visual polish and user experience improvements
+## Patient-facing Files
+- [x] `c:\wamp64\www\Turvey-2.5\patient\appointment.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\booking.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\booking-complete.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\check_appointment_time.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\check_call_status.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\check_notifications.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\delete-account.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\delete-appointment.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\doctors.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\edit-user.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\get_notifications.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\index.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\mark_notification_read.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\mark_notifications_read.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\patient.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\patient_medical_record.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\patient_notifications.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\schedule.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\settings.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\update_appointment_status.php`
+- [x] `c:\wamp64\www\Turvey-2.5\patient\update_call_status.php`
+
+## Config
+- [x] `c:\wamp64\www\Turvey-2.5\.vscode\launch.json`
+
+## Documentation
+- [x] `c:\wamp64\www\Turvey-2.5\SECURITY.md`
+- [x] `c:\wamp64\www\Turvey-2.5\TODO.md`
+- [x] `c:\wamp64\www\Turvey-2.5\login.php`
+- [x] `c:\wamp64\www\Turvey-2.5\signup.php`
+- [x] `c:\wamp64\www\Turvey-2.5\create-account.php`
+- [x] `c:\wamp64\www\Turvey-2.5\index.html`
+
+## Admin-facing Files
+- [x] `c:\wamp64\www\Turvey-2.5\admin\add-new.php`
+- [x] `c:\wamp64\www\Turvey-2.5\admin\appointment.php`
+- [x] `c:\wamp64\www\Turvey-2.5\admin\delete-doctor.php`
+- [x] `c:\wamp64\www\Turvey-2.5\admin\doctors.php`
+- [x] `c:\wamp64\www\Turvey-2.5\admin\edit-doc.php`
+- [x] `c:\wamp64\www\Turvey-2.5\admin\index.php`
+- [x] `c:\wamp64\www\Turvey-2.5\admin\patient.php`
+- [x] `c:\wamp64\www\Turvey-2.5\admin\schedule.php`
+- [x] `c:\wamp64\www\Turvey-2.5\admin\settings.php`

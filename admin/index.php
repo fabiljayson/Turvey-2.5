@@ -43,7 +43,7 @@ $list11 = $database->query("select docname,docemail from doctor;");
     <link rel="stylesheet" href="../css/animations.css">      
     <link rel="stylesheet" href="../css/main.css">      
     <link rel="stylesheet" href="../css/admin.css">
-<title>Tableau de bord</title>
+<title>Dashboard</title>
     <style>
         .dashbord-tables, .filter-container, .sub-table {
             animation: transitionIn-Y-bottom 0.5s;
@@ -62,13 +62,13 @@ $list11 = $database->query("select docname,docemail from doctor;");
                                     <img src="../img/user.png" alt="" width="100%" style="border-radius:50%">
                                 </td>
                                 <td style="padding:0px;margin:0px;">
-                                    <p class="profile-title">Administrateur</p>
+                                    <p class="profile-title">Administrator</p>
                                     <p class="profile-subtitle">admin@edoc.com</p>
                                 </td>
                             </tr>
                             <tr>
                                 <td colspan="2">
-                                    <a href="../logout.php"><input type="button" value="Se déconnecter" class="logout-btn btn-primary-soft btn"></a>
+                                    <a href="../logout.php"><input type="button" value="Log out" class="logout-btn btn-primary-soft btn"></a>
                                 </td>
                             </tr>
                         </table>
@@ -76,22 +76,22 @@ $list11 = $database->query("select docname,docemail from doctor;");
                 </tr>
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-dashbord menu-active menu-icon-dashbord-active">
-                        <a href="index.php" class="non-style-link-menu non-style-link-menu-active"><div><p class="menu-text">Tableau de bord</p></div></a>
+                        <a href="index.php" class="non-style-link-menu non-style-link-menu-active"><div><p class="menu-text">Dashboard</p></div></a>
                     </td>
                 </tr>
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-doctor ">
-                        <a href="doctors.php" class="non-style-link-menu"><div><p class="menu-text">Médecins</p></div></a>
+                        <a href="doctors.php" class="non-style-link-menu"><div><p class="menu-text">Doctors</p></div></a>
                     </td>
                 </tr>
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-schedule">
-                        <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">Horaire</p></div></a>
+                        <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">Schedule</p></div></a>
                     </td>
                 </tr>
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-appoinment">
-                        <a href="appointment.php" class="non-style-link-menu"><div><p class="menu-text">Rendez-vous</p></div></a>
+                        <a href="appointment.php" class="non-style-link-menu"><div><p class="menu-text">Appointments</p></div></a>
                     </td>
                 </tr>
                 <tr class="menu-row">
@@ -106,7 +106,7 @@ $list11 = $database->query("select docname,docemail from doctor;");
                 <tr>
                     <td colspan="2" class="nav-bar">
                         <form action="doctors.php" method="post" class="header-search">
-                            <input type="search" name="search" class="input-text header-searchbar" placeholder="Rechercher le nom ou l'email du médecin" list="doctors">&nbsp;&nbsp;
+                            <input type="search" name="search" class="input-text header-searchbar" placeholder="Search Doctor name or Email" list="doctors">&nbsp;&nbsp;
                             <datalist id="doctors">
                                 <?php 
                                 for ($y = 0; $y < $list11->num_rows; $y++) {
@@ -118,12 +118,12 @@ $list11 = $database->query("select docname,docemail from doctor;");
                                 };
                                 ?>
                             </datalist>
-                            <input type="Submit" value="Rechercher" class="login-btn btn-primary-soft btn" style="padding-left: 25px;padding-right: 25px;padding-top: 10px;padding-bottom: 10px;">
+                            <input type="Submit" value="Search" class="login-btn btn-primary-soft btn" style="padding-left: 25px;padding-right: 25px;padding-top: 10px;padding-bottom: 10px;">
                         </form>
                     </td>
                     <td width="15%">
                         <p style="font-size: 14px;color: rgb(119, 119, 119);padding: 0;margin: 0;text-align: right;">
-                            Date d'aujourd'hui
+                            Today's Date
                         </p>
                         <p class="heading-sub12" style="padding: 0;margin: 0;">
                             <?php echo $today; ?>
@@ -139,7 +139,7 @@ $list11 = $database->query("select docname,docemail from doctor;");
                             <table class="filter-container" style="border: none;" border="0">
                                 <tr>
                                     <td colspan="4">
-                                        <p style="font-size: 20px;font-weight:600;padding-left: 12px;">Statut</p>
+                                        <p style="font-size: 20px;font-weight:600;padding-left: 12px;">Status</p>
                                     </td>
                                 </tr>
                                 <tr>
@@ -150,7 +150,7 @@ $list11 = $database->query("select docname,docemail from doctor;");
                                                     <?php echo $doctorrow->num_rows ?>
                                                 </div><br>
                                                 <div class="h3-dashboard">
-                                                    Médecins &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                    Doctors &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                                 </div>
                                             </div>
                                             <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/doctors-hover.svg');"></div>
@@ -176,7 +176,7 @@ $list11 = $database->query("select docname,docemail from doctor;");
                                                     <?php echo $appointmentrow->num_rows ?>
                                                 </div><br>
                                                 <div class="h3-dashboard">
-                                                    Nouvelles Réservations &nbsp;&nbsp;
+                                                    New Bookings &nbsp;&nbsp;
                                                 </div>
                                             </div>
                                             <div class="btn-icon-back dashboard-icons" style="margin-left: 0px;background-image: url('../img/icons/book-hover.svg');"></div>
@@ -189,7 +189,7 @@ $list11 = $database->query("select docname,docemail from doctor;");
                                                     <?php echo $schedulerow->num_rows ?>
                                                 </div><br>
                                                 <div class="h3-dashboard" style="font-size: 15px">
-                                                    Séances d'Aujourd'hui
+                                                    Today's Sessions
                                                 </div>
                                             </div>
                                             <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/session-iceblue.svg');"></div>
@@ -206,20 +206,20 @@ $list11 = $database->query("select docname,docemail from doctor;");
                             <tr>
                                 <td>
                                     <p style="padding:10px;padding-left:48px;padding-bottom:0;font-size:23px;font-weight:700;color:var(--primarycolor);">
-                                        Rendez-vous à venir jusqu'à <?php echo date("l",strtotime("+1 week")); ?>
+                                        Upcoming Appointments until <?php echo date("l",strtotime("+1 week")); ?>
                                     </p>
                                     <p style="padding-bottom:19px;padding-left:50px;font-size:15px;font-weight:500;color:#212529e3;line-height: 20px;">
-                                        Voici un accès rapide aux Rendez-vous à venir jusqu'à 7 jours<br>
-                                        Plus de détails disponibles dans la section @Rendez-vous.
+                                        Here's a quick look at upcoming appointments for the next 7 days.<br>
+                                        More details available in the @Appointments section.
                                     </p>
                                 </td>
                                 <td>
                                     <p style="text-align:right;padding:10px;padding-right:48px;padding-bottom:0;font-size:23px;font-weight:700;color:var(--primarycolor);">
-                                        Séances à venir jusqu'à <?php echo date("l",strtotime("+1 week")); ?>
+                                        Upcoming Sessions until <?php echo date("l",strtotime("+1 week")); ?>
                                     </p>
                                     <p style="padding-bottom:19px;text-align:right;padding-right:50px;font-size:15px;font-weight:500;color:#212529e3;line-height: 20px;">
-                                        Voici un accès rapide aux Séances à venir programmées jusqu'à 7 jours<br>
-                                        Ajouter, supprimer et de nombreuses fonctionnalités disponibles dans la section @Horaire.
+                                        Here's a quick look at upcoming sessions scheduled for the next 7 days.<br>
+                                        Add, remove, and many other features are available in the @Schedule section.
                                     </p>
                                 </td>
                             </tr>
@@ -231,16 +231,16 @@ $list11 = $database->query("select docname,docemail from doctor;");
                                                 <thead>
                                                     <tr> 
                                                         <th class="table-headin" style="font-size: 12px;">
-                                                            Numéro de rendez-vous
+                                                            Appointment number
                                                         </th>
                                                         <th class="table-headin">
-                                                            Nom du patient
+                                                            Patient name
                                                         </th>
                                                         <th class="table-headin">
-                                                            Docteur
+                                                            Doctor
                                                         </th>
                                                         <th class="table-headin">
-                                                            Séance
+                                                            Session
                                                         </th>
                                                     </tr>
                                                 </thead>
@@ -257,8 +257,8 @@ $list11 = $database->query("select docname,docemail from doctor;");
                                                         <center>
                                                         <img src="../img/notfound.svg" width="25%">
                                                         <br>
-                                                        <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">Nous n\'avons trouvé aucun résultat correspondant à vos mots-clés !</p>
-                                                        <a class="non-style-link" href="appointment.php"><button class="login-btn btn-primary-soft btn" style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Montrer tous les Rendez-vous &nbsp;</button>
+                                                        <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">We couldnt find anything related to your keywords!</p>
+                                                        <a class="non-style-link" href="appointment.php"><button class="login-btn btn-primary-soft btn" style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Show all Appointments &nbsp;</button>
                                                         </a>
                                                         </center>
                                                         <br><br><br><br>
@@ -306,13 +306,13 @@ $list11 = $database->query("select docname,docemail from doctor;");
                                                 <thead>
                                                     <tr>
                                                         <th class="table-headin">
-                                                            Titre de la Séance
+                                                            Session Title
                                                         </th>
                                                         <th class="table-headin">
-                                                            Docteur
+                                                            Doctor
                                                         </th>
                                                         <th class="table-headin">
-                                                            Date & Heure programmées
+                                                            Scheduled Date & Time
                                                         </th>
                                                     </tr>
                                                 </thead>
@@ -329,8 +329,8 @@ $list11 = $database->query("select docname,docemail from doctor;");
                                                         <center>
                                                         <img src="../img/notfound.svg" width="25%">
                                                         <br>
-                                                        <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">Nous n\'avons trouvé aucun résultat correspondant à vos mots-clés !</p>
-                                                        <a class="non-style-link" href="schedule.php"><button class="login-btn btn-primary-soft btn" style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Montrer toutes les Séances &nbsp;</button>
+                                                        <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">We couldnt find anything related to your keywords!</p>
+                                                        <a class="non-style-link" href="schedule.php"><button class="login-btn btn-primary-soft btn" style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Show all Sessions &nbsp;</button>
                                                         </a>
                                                         </center>
                                                         <br><br><br><br>
@@ -369,12 +369,12 @@ $list11 = $database->query("select docname,docemail from doctor;");
                             <tr>
                                 <td>
                                     <center>
-                                        <a href="appointment.php" class="non-style-link"><button class="btn-primary btn" style="width:85%">Montrer tous les Rendez-vous</button></a>
+                                        <a href="appointment.php" class="non-style-link"><button class="btn-primary btn" style="width:85%">Show all Appointments</button></a>
                                     </center>
                                 </td>
                                 <td>
                                     <center>
-                                        <a href="schedule.php" class="non-style-link"><button class="btn-primary btn" style="width:85%">Montrer toutes les Séances</button></a>
+                                        <a href="schedule.php" class="non-style-link"><button class="btn-primary btn" style="width:85%">Show all Sessions</button></a>
                                     </center>
                                 </td>
                             </tr>
@@ -388,21 +388,21 @@ $list11 = $database->query("select docname,docemail from doctor;");
 <!-- AJOUTER LE CHATBOT ICI - Version simple en ligne -->
     <div id="chat-widget" class="chat-widget hidden">
         <div class="chat-header">
-            <h4>🏥 Assistant Virtuel</h4>
+            <h4>🏥 Virtual Assistant</h4>
             <button id="chat-close">×</button>
         </div>
         <div id="chat-messages" class="chat-messages">
             <div class="message ai-message">
-                Bonjour Administrateur ! Je suis votre assistant DOCTOLINK. Comment puis-je vous aider aujourd'hui ?
-                <br><small><em>Note : Ceci est à des fins d'information uniquement. Consultez toujours des professionnels de la santé pour des conseils médicaux.</em></small>
+                Hello Administrator! I am your DOCTOLINK assistant. How can I help you today?
+                <br><small><em>Note: This is for informational purposes only. Always consult healthcare professionals for medical advice.</em></small>
             </div>
         </div>
         <div class="chat-input">
-            <input type="text" id="chat-input" placeholder="Posez-moi n'importe quelle question..." />
-            <button id="chat-send">Envoyer</button>
+            <input type="text" id="chat-input" placeholder="Ask me anything..." />
+            <button id="chat-send">Send</button>
         </div>
     </div>
-    <button id="chat-toggle" class="chat-toggle">💬 Aide IA</button>
+    <button id="chat-toggle" class="chat-toggle">💬 AI Help</button>
 
     <style>
     /* Styles simples pour le Chatbot */
@@ -515,18 +515,18 @@ $list11 = $database->query("select docname,docemail from doctor;");
         const button = this;
         if (chatOpen) {
             widget.classList.add('hidden');
-            button.textContent = '💬 Aide IA';
+            button.textContent = '💬 AI Help';
             chatOpen = false;
         } else {
             widget.classList.remove('hidden');
-            button.textContent = '💬 Fermer';
+            button.textContent = '💬 Close';
             chatOpen = true;
             document.getElementById('chat-input').focus();
         }
     });
     document.getElementById('chat-close').addEventListener('click', function() {
         document.getElementById('chat-widget').classList.add('hidden');
-        document.getElementById('chat-toggle').textContent = '💬 Aide IA';
+        document.getElementById('chat-toggle').textContent = '💬 AI Help';
         chatOpen = false;
     });
     document.getElementById('chat-send').addEventListener('click', sendMessage);
@@ -555,12 +555,12 @@ $list11 = $database->query("select docname,docemail from doctor;");
             if (data.success) {
                 addMessage(data.response, 'ai');
             } else {
-                addMessage('❌ Erreur : ' + (data.error || 'Erreur inconnue du serveur.'), 'ai');
+                addMessage('❌ Error: ' + (data.error || 'Unknown server error.'), 'ai');
             }
         })
         .catch(error => {
-            console.error('Erreur:', error);
-            addMessage('❌ Erreur de connexion. Veuillez vérifier votre connexion Internet et réessayer.', 'ai');
+            console.error('Error:', error);
+            addMessage('❌ Connection error. Please check your internet connection and try again.', 'ai');
         });
     }
     function addMessage(text, sender) {

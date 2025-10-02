@@ -302,51 +302,51 @@ $showDebug = false;
                         </tr>
                         <tr>
                             <td colspan="2">
-                                <a href="../logout.php" ><input type="button" value="Déconnexion" class="logout-btn btn-primary-soft btn"></a>
+                                <a href="../logout.php" ><input type="button" value="Log out" class="logout-btn btn-primary-soft btn"></a>
                             </td>
                         </tr>
                     </table>
                 </td>
             </tr>
             <tr class="menu-row" >
-                <td class="menu-btn menu-icon-home" >
-                    <a href="index.php" class="non-style-link-menu "><div><p class="menu-text">Accueil</p></a></div></a>
+                <td class="menu-btn menu-icon-home">
+                    <a href="index.php" class="non-style-link-menu"><div><p class="menu-text">Home</p></a></div>
                 </td>
             </tr>
             <tr class="menu-row">
                 <td class="menu-btn menu-icon-doctor">
-                    <a href="doctors.php" class="non-style-link-menu"><div><p class="menu-text">Tous les médecins</p></a></div>
+                    <a href="doctors.php" class="non-style-link-menu"><div><p class="menu-text">All Doctors</p></a></div>
                 </td>
             </tr>
             <tr class="menu-row" >
                 <td class="menu-btn menu-icon-session">
-                    <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">Sessions planifiées</p></div></a>
+                    <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">Scheduled Sessions</p></div></a>
                 </td>
             </tr>
             <tr class="menu-row" >
                 <td class="menu-btn menu-icon-appoinment  menu-active menu-icon-appoinment-active">
-                    <a href="appointment.php" class="non-style-link-menu non-style-link-menu-active"><div><p class="menu-text">Mes réservations</p></a></div>
+                    <a href="appointment.php" class="non-style-link-menu non-style-link-menu-active"><div><p class="menu-text">My Bookings</p></a></div>
                 </td>
             </tr>
             <tr class="menu-row" >
                 <td class="menu-btn menu-icon-settings">
-                    <a href="settings.php" class="non-style-link-menu"><div><p class="menu-text">Paramètres</p></a></div>
+                    <a href="settings.php" class="non-style-link-menu"><div><p class="menu-text">Settings</p></a></div>
                 </td>
             </tr>
         </table>
     </div>
     <div class="dash-body">
-        <table border="0" width="100%" style=" border-spacing: 0;margin:0;padding:0;margin-top:25px; ">
+        <table border="0" width="100%" style="border-spacing: 0;margin:0;padding:0;margin-top:25px;">
             <tr >
                 <td width="13%" >
-                    <a href="appointment.php" ><button  class="login-btn btn-primary-soft btn btn-icon-back"  style="padding-top:11px;padding-bottom:11px;margin-left:20px;width:125px"><font class="tn-in-text">Retour</font></button></a>
+                    <a href="appointment.php" ><button  class="login-btn btn-primary-soft btn btn-icon-back"  style="padding-top:11px;padding-bottom:11px;margin-left:20px;width:125px"><font class="tn-in-text">Back</font></button></a>
                 </td>
                 <td>
-                    <p style="font-size: 23px;padding-left:12px;font-weight: 600;">Historique de mes réservations</p>
+                    <p style="font-size: 23px;padding-left:12px;font-weight: 600;">My Booking History</p>
                 </td>
                 <td width="15%">
                     <p style="font-size: 14px;color: rgb(119, 119, 119);padding: 0;margin: 0;text-align: right;">
-                        Date d'aujourd'hui
+                        Today's Date
                     </p>
                     <p class="heading-sub12" style="padding: 0;margin: 0;">
                         <?php echo $currentDate; ?>
@@ -358,7 +358,7 @@ $showDebug = false;
             </tr>
             <tr>
                 <td colspan="4" style="padding-top:10px;width: 100%;" >
-                    <p class="heading-main12" style="margin-left: 45px;font-size:18px;color:rgb(49, 49, 49)">Mes réservations (<?php echo (!$result) ? 0 : $result->num_rows; ?>)</p>
+                    <p class="heading-main12" style="margin-left: 45px;font-size:18px;color:rgb(49, 49, 49)">My Bookings (<?php echo (!$result) ? 0 : $result->num_rows; ?>)</p>
                 </td>
             </tr>
             <tr>
@@ -373,11 +373,11 @@ $showDebug = false;
                                         <input type="date" name="sheduledate" id="date" class="input-text filter-container-items" style="margin: 0;width: 95%;" value="<?php echo (isset($_POST['sheduledate']) && !empty($_POST['sheduledate'])) ? $_POST['sheduledate'] : ''; ?>">
                                 </td>
                                 <td width="12%">
-                                    <input type="submit"  name="filter" value=" Filtrer" class=" btn-primary-soft btn button-icon btn-filter"  style="padding: 15px; margin :0;width:100%">
+                                    <input type="submit"  name="filter" value=" Filter" class=" btn-primary-soft btn button-icon btn-filter"  style="padding: 15px; margin :0;width:100%">
                                     </form>
                                 </td>
                                 <td width="12%">
-                                    <a href="appointment.php" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-filter"  style="padding: 15px; margin :0;width:100%">Réinitialiser</button></a>
+                                    <a href="appointment.php" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-filter"  style="padding: 15px; margin :0;width:100%">Reset</button></a>
                                 </td>
                             </tr>
                         </table>
@@ -407,17 +407,17 @@ $showDebug = false;
                     <div class="call-button-container">
                         <?php if ($callStarted): ?>
                             <button class="call-button call-started" id="video-call-button">
-                                <i class="fas fa-phone"></i> Rejoindre la consultation en cours
+                                <i class="fas fa-phone"></i> Join Ongoing Consultation
                             </button>
                             <p style="margin-top: 10px; color: #28a745;">
-                                <i class="fas fa-info-circle"></i> Le Dr. <?php echo $activeAppointmentData['docname']; ?> a démarré la consultation
+                                <i class="fas fa-info-circle"></i> Dr. <?php echo $activeAppointmentData['docname']; ?> has started the consultation
                             </p>
                         <?php else: ?>
                             <button class="call-button" id="video-call-button">
-                                <i class="fas fa-video"></i> Démarrer la consultation
+                                <i class="fas fa-video"></i> Start Consultation
                             </button>
                             <p style="margin-top: 10px; color: #4a6bdf;">
-                                <i class="fas fa-info-circle"></i> Votre consultation avec Dr. <?php echo $activeAppointmentData['docname']; ?> est maintenant disponible
+                                <i class="fas fa-info-circle"></i> Your consultation with Dr. <?php echo $activeAppointmentData['docname']; ?> is now available
                             </p>
                         <?php endif; ?>
                     </div>
@@ -428,10 +428,10 @@ $showDebug = false;
                 <td colspan="4">
                     <div class="call-button-container">
                         <button class="call-button" disabled>
-                            <i class="fas fa-video"></i> Consultation non disponible
+                            <i class="fas fa-video"></i> Consultation Not Available
                         </button>
                         <p style="margin-top: 10px; color: #666;">
-                            <i class="fas fa-info-circle"></i> L'appel vidéo sera disponible 5 minutes avant votre rendez-vous
+                            <i class="fas fa-info-circle"></i> The video call will be available 5 minutes before your appointment
                         </p>
                     </div>
                 </td>
@@ -452,8 +452,8 @@ $showDebug = false;
                                     <center>
                                     <img src="../img/notfound.svg" width="25%">
                                     <br>
-                                    <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">Aucun résultat correspondant à vos critères !</p>
-                                    <a class="non-style-link" href="appointment.php"><button  class="login-btn btn-primary-soft btn"  style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Voir tous les rendez-vous &nbsp;</font></button></a>
+                                    <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">No results match your criteria!</p>
+                                    <a class="non-style-link" href="appointment.php"><button  class="login-btn btn-primary-soft btn"  style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; See all appointments &nbsp;</font></button></a>
                                     </center>
                                     <br><br><br><br>
                                     </td>
@@ -487,21 +487,21 @@ $showDebug = false;
                                             <div  class="dashboard-items search-items"  >
                                                 <div style="width:100%;">
                                                     <div class="h3-search">
-                                                        Date de réservation: '.substr($appodate,0,30).'<br>
-                                                        Numéro de référence: OC-000-'.$appoid.'
+                                                        Booking Date: '.substr($appodate,0,30).'<br>
+                                                        Reference Number: OC-000-'.$appoid.'
                                                     </div>
                                                     <div class="h1-search">
                                                         '.substr($title,0,21).'<br>
                                                     </div>
                                                     <div class="h3-search">
-                                                        Numéro de rendez-vous:<div class="h1-search">0'.$apponum.'</div>
+                                                        Appointment Number:<div class="h1-search">0'.$apponum.'</div>
                                                     </div>
                                                     <div class="h3-search">
                                                         '.substr($docname,0,30).'
                                                     </div>
                                                     <div class="h4-search">
-                                                        Date prévue: '.$scheduledate.'<br>
-                                                        Heure: <b>'.substr($start_time,0,5).' - '.substr($end_time,0,5).'</b>
+                                                        Scheduled Date: '.$scheduledate.'<br>
+                                                        Time: <b>'.substr($start_time,0,5).' - '.substr($end_time,0,5).'</b>
                                                     </div>
                                                     <div class="appointment-status '.$status_class.'">
                                                         '.$status_text.'
@@ -510,7 +510,7 @@ $showDebug = false;
                                                     
                                                     // Only show cancel button for scheduled appointments
                                                     if ($status == 'scheduled') {
-                                                        echo '<a href="?action=drop&id='.$appoid.'&title='.$title.'&doc='.$docname.'" ><button  class="login-btn btn-primary-soft btn "  style="padding-top:11px;padding-bottom:11px;width:100%"><font class="tn-in-text">Annuler la réservation</font></button></a>';
+                                                        echo '<a href="?action=drop&id='.$appoid.'&title='.$title.'&doc='.$docname.'" ><button  class="login-btn btn-primary-soft btn "  style="padding-top:11px;padding-bottom:11px;width:100%"><font class="tn-in-text">Cancel Booking</font></button></a>';
                                                     }
                                                     
                                                     echo '
@@ -538,9 +538,9 @@ $showDebug = false;
         <!-- MiroTalk Full Screen Video Conference -->
         <div id="mirotalk-fullscreen" class="mirotalk-fullscreen">
             <div class="mirotalk-header">
-                <div class="mirotalk-title">Consultation avec Dr. <?php echo $activeAppointment ? $activeAppointmentData['docname'] : ''; ?></div>
+                <div class="mirotalk-title">Consultation with Dr. <?php echo $activeAppointment ? $activeAppointmentData['docname'] : ''; ?></div>
                 <button class="close-call" id="close-call-button">
-                    <i class="fas fa-times"></i> Terminer l'appel
+                    <i class="fas fa-times"></i> End Call
                 </button>
             </div>
             <iframe 
@@ -567,10 +567,10 @@ if($_GET){
                 <div class="popup">
                     <center>
                         <br><br>
-                        <h2>Réservation réussie.</h2>
+                        <h2>Booking Successful.</h2>
                         <a class="close" href="appointment.php">&times;</a>
                         <div class="content">
-                            Votre numéro de rendez-vous est '.$id.'.<br><br>
+                            Your appointment number is '.$id.'.<br><br>
                         </div>
                         <div style="display: flex;justify-content: center;">
                             <a href="appointment.php" class="non-style-link"><button  class="btn-primary btn" style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"><font class="tn-in-text">&nbsp;&nbsp;OK&nbsp;&nbsp;</font></button></a>
@@ -586,16 +586,16 @@ if($_GET){
             <div id="popup1" class="overlay">
                 <div class="popup">
                     <center>
-                        <h2>Êtes-vous sûr ?</h2>
+                        <h2>Are you sure?</h2>
                         <a class="close" href="appointment.php">&times;</a>
                         <div class="content">
-                            Voulez-vous annuler ce rendez-vous ?<br><br>
-                            Nom de la session: &nbsp;<b>'.substr($title,0,40).'</b><br>
-                            Nom du médecin&nbsp; : <b>'.substr($docname,0,40).'</b><br><br>
+                            Do you want to cancel this appointment?<br><br>
+                            Session Name: &nbsp;<b>'.substr($title,0,40).'</b><br>
+                            Doctors Name&nbsp; : <b>'.substr($docname,0,40).'</b><br><br>
                         </div>
                         <div style="display: flex;justify-content: center;">
-                            <a href="delete-appointment.php?id='.$id.'" class="non-style-link"><button  class="btn-primary btn" style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"<font class="tn-in-text">&nbsp;Oui&nbsp;</font></button></a>&nbsp;&nbsp;&nbsp;
-                            <a href="appointment.php" class="non-style-link"><button  class="btn-primary btn" style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"><font class="tn-in-text">&nbsp;&nbsp;Non&nbsp;&nbsp;</font></button></a>
+                            <a href="delete-appointment.php?id='.$id.'" class="non-style-link"><button  class="btn-primary btn" style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"<font class="tn-in-text">&nbsp;Yes&nbsp;</font></button></a>&nbsp;&nbsp;&nbsp;
+                            <a href="appointment.php" class="non-style-link"><button  class="btn-primary btn" style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"><font class="tn-in-text">&nbsp;&nbsp;No&nbsp;&nbsp;</font></button></a>
                         </div>
                     </center>
                 </div>
@@ -697,13 +697,13 @@ function updateAppointmentStatus(status) {
                 return true;
             } else {
                 console.error('Failed to update appointment status:', data.error);
-                showNotification('Erreur lors de la mise à jour du statut', 'error');
+                showNotification('Error updating status', 'error');
                 return false;
             }
         })
         .catch(err => {
             console.error('Error updating appointment status:', err);
-            showNotification('Erreur de connexion', 'error');
+            showNotification('Connection error', 'error');
             return false;
         });
 }
@@ -835,7 +835,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Check if we're returning from a completed call (URL parameter)
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('callCompleted') === 'true') {
-        showNotification('Consultation terminée avec succès', 'success');
+        showNotification('Consultation completed successfully', 'success');
         // Remove the parameter from URL
         window.history.replaceState({}, document.title, window.location.pathname);
     }

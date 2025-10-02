@@ -28,7 +28,7 @@ if($notification_query && $notification_query->num_rows > 0) {
 }
 
 // Mark all as read when viewing all notifications
-$database->query("UPDATE notifications SET is_read = 1 WHERE (user_id = '$userid' OR user_type = 'p' OR user_type = 'all') AND is_read = 0");
+$database->query("UPDATE notifications SET is_read = 1 WHERE (user_id = '$userid' OR user_type = 'all') AND is_read = 0");
 ?>
 
 <!DOCTYPE html>
@@ -115,11 +115,11 @@ $database->query("UPDATE notifications SET is_read = 1 WHERE (user_id = '$userid
     </style>
 </head>
 <body>
-    <a href="index.php" class="back-button"><i class="fas fa-arrow-left"></i> Retour à l'accueil</a>
+    <a href="index.php" class="back-button"><i class="fas fa-arrow-left"></i> Back to Home</a>
     
     <div class="notification-container">
         <div class="notification-header">
-            <h1><i class="fas fa-bell"></i> Toutes vos notifications</h1>
+            <h1><i class="fas fa-bell"></i> All Your Notifications</h1>
         </div>
         
         <ul class="notification-list">
@@ -146,7 +146,7 @@ $database->query("UPDATE notifications SET is_read = 1 WHERE (user_id = '$userid
             <?php else: ?>
                 <li class="notification-empty">
                     <i class="fas fa-bell-slash" style="font-size: 50px; margin-bottom: 15px;"></i>
-                    <p>Aucune notification</p>
+                    <p>No notifications yet.</p>
                 </li>
             <?php endif; ?>
         </ul>

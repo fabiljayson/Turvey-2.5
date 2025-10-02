@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../css/animations.css">  
     <link rel="stylesheet" href="../css/main.css">  
     <link rel="stylesheet" href="../css/admin.css">
-    <title>Paramètres</title>
+    <title>Settings</title>
     <style>
         .dashbord-tables{
             animation: transitionIn-Y-over 0.5s;
@@ -70,23 +70,23 @@
                 </tr>
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-appoinment">
-                        <a href="appointment.php" class="non-style-link-menu"><div><p class="menu-text">Mes rendez-vous</p></a></div>
+                        <a href="appointment.php" class="non-style-link-menu"><div><p class="menu-text">Mes Rendez-vous</p></a></div>
                     </td>
                 </tr>
                 
                 <tr class="menu-row" >
                     <td class="menu-btn menu-icon-session">
-                        <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">Mes sessions</p></div></a>
+                        <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">Mes Séances</p></div></a>
                     </td>
                 </tr>
                 <tr class="menu-row" >
                     <td class="menu-btn menu-icon-patient">
-                        <a href="patient.php" class="non-style-link-menu"><div><p class="menu-text">Mes patients</p></a></div>
+                        <a href="patient.php" class="non-style-link-menu"><div><p class="menu-text">Mes Patients</p></a></div>
                     </td>
                 </tr>
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-prescription">
-                        <a href="create_prescription.php" class="non-style-link-menu"><div><p class="menu-text">Créer Ordonnance</p></div></a>
+                        <a href="create_prescription.php" class="non-style-link-menu"><div><p class="menu-text">Créer une Ordonnance</p></div></a>
                     </td>
                 </tr>
                 
@@ -105,8 +105,12 @@
         <div class="dash-body" style="margin-top: 15px">
             <table border="0" width="100%" style=" border-spacing: 0;margin:0;padding:0;" >
                 <tr>
-                    <td colspan="1" class="nav-bar">
-                        <p style="font-size: 23px;padding-left:12px;font-weight: 600;margin-left:20px;">Paramètres</p>
+                    <td width="13%" >
+                    <a href="settings.php" ><button  class="login-btn btn-primary-soft btn btn-icon-back"  style="padding-top:11px;padding-bottom:11px;margin-left:20px;width:125px"><font class="tn-in-text">Retour</font></button></a>
+                    </td>
+                    <td>
+                        <p style="font-size: 23px;padding-left:12px;font-weight: 600;">Paramètres</p>
+                                           
                     </td>
                     <td width="25%"></td>
                     <td width="15%">
@@ -141,7 +145,7 @@
                                                     Paramètres du compte
                                                 </div><br>
                                                 <div class="h3-dashboard" style="font-size: 15px;">
-                                                    Modifier les informations de votre compte et changer le mot de passe
+                                                    Modifier les détails de votre compte et changer le mot de passe
                                                 </div>
                                             </div>
                                         </div>
@@ -158,7 +162,7 @@
                                                     Voir les détails du compte
                                                 </div><br>
                                                 <div class="h3-dashboard" style="font-size: 15px;">
-                                                    Voir les informations personnelles de votre compte
+                                                    Voir vos informations personnelles
                                                 </div>
                                             </div>
                                         </div>
@@ -204,7 +208,7 @@
                     <h2>Êtes-vous sûr ?</h2>
                     <a class="close" href="settings.php">&times;</a>
                     <div class="content">
-                        Vous voulez supprimer cet enregistrement<br>('.substr($nameget,0,40).').
+                        Voulez-vous supprimer cet enregistrement<br>('.substr($nameget,0,40).').
                     </div>
                     <div style="display: flex;justify-content: center;">
                     <a href="delete-doctor.php?id='.$id.'" class="non-style-link"><button class="btn-primary btn" style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"><font class="tn-in-text">&nbsp;Oui&nbsp;</font></button></a>&nbsp;&nbsp;&nbsp;
@@ -322,8 +326,8 @@
 
             $error_1=$_GET["error"];
             $errorlist= array(
-                '1'=>'<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Un compte existe déjà pour cette adresse email.</label>',
-                '2'=>'<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Erreur de confirmation du mot de passe ! Confirmez à nouveau le mot de passe</label>',
+                '1'=>'<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">An account already exists for this email address.</label>',
+                '2'=>'<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Password confirmation error! Re-confirm password</label>',
                 '3'=>'<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;"></label>',
                 '4'=>"",
                 '0'=>'',
@@ -359,7 +363,7 @@
                             <tr>
                                 <td class="label-td" colspan="2">
                                 <input type="hidden" name="oldemail" value="'.$email.'" >
-                                <input type="email" name="email" class="input-text" placeholder="Adresse email" value="'.$email.'" required><br>
+                                <input type="email" name="email" class="input-text" placeholder="Adresse Email" value="'.$email.'" required><br>
                                 </td>
                             </tr>
                             <tr>
@@ -394,7 +398,7 @@
                             </tr>
                             <tr>
                                 <td class="label-td" colspan="2">
-                                    <label for="spec" class="form-label">Choisir une spécialité : (Actuel '.$spcil_name.')</label>
+                                    <label for="spec" class="form-label">Choisir une spécialité : (Actuelle '.$spcil_name.')</label>
                                 </td>
                             </tr>
                             <tr>

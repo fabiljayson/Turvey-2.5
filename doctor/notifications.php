@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Centre de Notifications</title>
+    <title>Notification Center</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -121,13 +121,13 @@
         <div class="row">
             <div class="col-lg-12">
                 <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h1 class="h3 text-gray-800"><i class="fas fa-bell me-2"></i>Centre de Notifications</h1>
+                    <h1 class="h3 text-gray-800"><i class="fas fa-bell me-2"></i>Notification Center</h1>
                     <div>
                         <button class="btn btn-outline-primary btn-sm" id="markAllRead">
-                            <i class="fas fa-check-double me-1"></i> Tout marquer comme lu
+                            <i class="fas fa-check-double me-1"></i> Mark all as read
                         </button>
                         <button class="btn btn-outline-secondary btn-sm ms-2" id="refreshNotifications">
-                            <i class="fas fa-sync-alt me-1"></i> Actualiser
+                            <i class="fas fa-sync-alt me-1"></i> Refresh
                         </button>
                     </div>
                 </div>
@@ -137,22 +137,22 @@
                     <div class="card-body">
                         <div class="row">
                             <div class="col-md-6 mb-2">
-                                <label class="form-label">Filtrer par type :</label>
+                                <label class="form-label">Filter by type:</label>
                                 <div class="btn-group btn-group-sm" role="group">
-                                    <button type="button" class="btn btn-outline-primary filter-btn active" data-filter="all">Tous</button>
-                                    <button type="button" class="btn btn-outline-primary filter-btn" data-filter="appointment">Rendez-vous</button>
-                                    <button type="button" class="btn btn-outline-primary filter-btn" data-filter="prescription">Ordonnance</button>
-                                    <button type="button" class="btn btn-outline-primary filter-btn" data-filter="medical_note">Note Médicale</button>
-                                    <button type="button" class="btn btn-outline-primary filter-btn" data-filter="reminder">Rappel</button>
-                                    <button type="button" class="btn btn-outline-primary filter-btn" data-filter="system">Système</button>
+                                    <button type="button" class="btn btn-outline-primary filter-btn active" data-filter="all">All</button>
+                                    <button type="button" class="btn btn-outline-primary filter-btn" data-filter="appointment">Appointment</button>
+                                    <button type="button" class="btn btn-outline-primary filter-btn" data-filter="prescription">Prescription</button>
+                                    <button type="button" class="btn btn-outline-primary filter-btn" data-filter="medical_note">Medical Note</button>
+                                    <button type="button" class="btn btn-outline-primary filter-btn" data-filter="reminder">Reminder</button>
+                                    <button type="button" class="btn btn-outline-primary filter-btn" data-filter="system">System</button>
                                 </div>
                             </div>
                             <div class="col-md-6 mb-2">
-                                <label class="form-label">Filtrer par statut :</label>
+                                <label class="form-label">Filter by status:</label>
                                 <div class="btn-group btn-group-sm" role="group">
-                                    <button type="button" class="btn btn-outline-primary status-filter-btn active" data-status="all">Tous</button>
-                                    <button type="button" class="btn btn-outline-primary status-filter-btn" data-status="unread">Non lus</button>
-                                    <button type="button" class="btn btn-outline-primary status-filter-btn" data-status="read">Lus</button>
+                                    <button type="button" class="btn btn-outline-primary status-filter-btn active" data-status="all">All</button>
+                                    <button type="button" class="btn btn-outline-primary status-filter-btn" data-status="unread">Unread</button>
+                                    <button type="button" class="btn btn-outline-primary status-filter-btn" data-status="read">Read</button>
                                 </div>
                             </div>
                         </div>
@@ -165,7 +165,7 @@
                         <div id="notifications-container">
                             <div class="loading-spinner">
                                 <div class="spinner-border text-primary" role="status">
-                                    <span class="visually-hidden">Chargement des notifications...</span>
+                                    <span class="visually-hidden">Loading notifications...</span>
                                 </div>
                             </div>
                         </div>
@@ -200,9 +200,9 @@
                 document.getElementById('notifications-container').innerHTML = `
                     <div class="empty-state">
                         <i class="fas fa-exclamation-triangle"></i>
-                        <h4>Erreur d'authentification</h4>
-                        <p>Vous devez être connecté pour accéder à vos notifications.</p>
-                        <a href="../login.php" class="btn btn-primary mt-2">Se connecter</a>
+                        <h4>Authentication Error</h4>
+                        <p>You must be logged in to access your notifications.</p>
+                        <a href="../login.php" class="btn btn-primary mt-2">Login</a>
                     </div>
                 `;
                 return;
@@ -225,7 +225,7 @@
                         <div class="toast-body">
                             ${message}
                         </div>
-                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fermer"></button>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
                     </div>
                 `;
                 
@@ -245,7 +245,7 @@
                 document.getElementById('notifications-container').innerHTML = `
                     <div class="loading-spinner">
                         <div class="spinner-border text-primary" role="status">
-                            <span class="visually-hidden">Chargement des notifications...</span>
+                            <span class="visually-hidden">Loading notifications...</span>
                         </div>
                     </div>
                 `;
@@ -267,24 +267,24 @@
                         renderNotifications();
                     })
                     .catch(error => {
-                        console.error('Erreur lors de la récupération des notifications:', error);
+                        console.error('Error fetching notifications:', error);
                         document.getElementById('notifications-container').innerHTML = `
                             <div class="empty-state">
                                 <i class="fas fa-exclamation-triangle"></i>
-                                <h4>Erreur de Chargement des Notifications</h4>
-                                <p>Impossible de charger les notifications. Veuillez réessayer plus tard.</p>
-                                <button class="btn btn-primary mt-2" onclick="fetchNotifications()">Réessayer</button>
+                                <h4>Error Loading Notifications</h4>
+                                <p>Could not load notifications. Please try again later.</p>
+                                <button class="btn btn-primary mt-2" onclick="fetchNotifications()">Retry</button>
                             </div>
                         `;
                     });
             }
 
-            // Afficher les notifications
+            // Display notifications
             function renderNotifications(filter = 'all', status = 'all') {
                 const container = document.getElementById('notifications-container');
                 let filteredNotifications = notifications;
                 
-                // Appliquer le filtre de type
+                // Apply type filter
                 if (filter !== 'all') {
                     filteredNotifications = filteredNotifications.filter(notification => notification.type === filter);
                 }
@@ -295,29 +295,29 @@
                     filteredNotifications = filteredNotifications.filter(notification => notification.is_read === readStatus);
                 }
                 
-                // Vider le conteneur
+                // Clear the container
                 container.innerHTML = '';
                 
-                // Vérifier s'il y a des notifications à afficher
+                // Check if there are notifications to display
                 if (filteredNotifications.length === 0) {
                     container.innerHTML = `
                         <div class="empty-state">
                             <i class="fas fa-bell-slash"></i>
-                            <h4>Aucune notification trouvée</h4>
-                            <p>Aucune notification ne correspond à vos filtres actuels.</p>
+                            <h4>No notifications found</h4>
+                            <p>No notifications match your current filters.</p>
                         </div>
                     `;
                     return;
                 }
                 
-                // Ajouter les notifications au conteneur
+                // Add notifications to the container
                 filteredNotifications.forEach(notification => {
                     const notificationElement = createNotificationElement(notification);
                     container.appendChild(notificationElement);
                 });
             }
             
-            // Créer un élément HTML de notification
+            // Create an HTML notification element
             function createNotificationElement(notification) {
                 const div = document.createElement('div');
                 div.className = `notification-card card mb-3 notification-${notification.type} ${notification.priority === 'high' ? 'priority-high' : ''} ${!notification.is_read ? 'notification-unread' : ''}`;
@@ -333,16 +333,16 @@
                                 <div class="d-flex justify-content-between">
                                     <h5 class="card-title mb-1">${notification.title}</h5>
                                     <div>
-                                        ${notification.priority !== 'low' ? `<span class="badge bg-${notification.priority === 'high' ? 'danger' : 'warning'} badge-priority">${notification.priority === 'high' ? 'élevée' : 'moyenne'}</span>` : ''}
-                                        ${!notification.is_read ? '<span class="badge bg-primary badge-priority">Non lu</span>' : ''}
+                                        ${notification.priority !== 'low' ? `<span class="badge bg-${notification.priority === 'high' ? 'danger' : 'warning'} badge-priority">${notification.priority === 'high' ? 'high' : 'medium'}</span>` : ''}
+                                        ${!notification.is_read ? '<span class="badge bg-primary badge-priority">Unread</span>' : ''}
                                     </div>
                                 </div>
                                 <p class="card-text">${notification.message}</p>
                                 <div class="d-flex justify-content-between align-items-center">
                                     <small class="notification-time"><i class="far fa-clock me-1"></i> ${formattedDate}</small>
                                     <div>
-                                        ${notification.related_id ? `<button class="btn btn-sm btn-outline-primary view-related" data-id="${notification.related_id}" data-type="${notification.type}">Voir les détails</button>` : ''}
-                                        ${!notification.is_read ? `<button class="btn btn-sm btn-outline-success mark-read" data-id="${notification.notification_id}">Marquer comme lu</button>` : ''}
+                                        ${notification.related_id ? `<button class="btn btn-sm btn-outline-primary view-related" data-id="${notification.related_id}" data-type="${notification.type}">View Details</button>` : ''}
+                                        ${!notification.is_read ? `<button class="btn btn-sm btn-outline-success mark-read" data-id="${notification.notification_id}">Mark as read</button>` : ''}
                                     </div>
                                 </div>
                             </div>
@@ -353,7 +353,7 @@
                 return div;
             }
             
-            // Marquer une notification comme lue
+            // Mark a notification as read
             function markNotificationAsRead(notificationId) {
                 fetch('mark_notification_read.php', {
                     method: 'POST',
@@ -370,35 +370,35 @@
                 })
                 .then(data => {
                     if (data.success) {
-                        // Mettre à jour les données locales
+                        // Update local data
                         const notification = notifications.find(n => n.notification_id == notificationId);
                         if (notification) {
                             notification.is_read = 1;
                         }
                         
-                        // Réafficher les notifications
+                        // Re-render notifications
                         renderNotifications(
                             document.querySelector('.filter-btn.active').getAttribute('data-filter'),
                             document.querySelector('.status-filter-btn.active').getAttribute('data-status')
                         );
                         
-                        showToast('Notification marquée comme lue', 'success');
+                        showToast('Notification marked as read', 'success');
                     } else {
-                        showToast('Erreur lors du marquage de la notification comme lue: ' + data.message, 'danger');
+                        showToast('Error marking notification as read: ' + data.message, 'danger');
                     }
                 })
                 .catch(error => {
-                    console.error('Erreur:', error);
-                    showToast('Erreur lors du marquage de la notification comme lue', 'danger');
+                    console.error('Error:', error);
+                    showToast('Error marking notification as read', 'danger');
                 });
             }
             
-            // Marquer toutes les notifications comme lues
+            // Mark all notifications as read
             function markAllNotificationsAsRead() {
                 const unreadNotifications = notifications.filter(n => !n.is_read);
                 
                 if (unreadNotifications.length === 0) {
-                    showToast('Toutes les notifications sont déjà marquées comme lues', 'info');
+                    showToast('All notifications are already marked as read', 'info');
                     return;
                 }
                 
@@ -422,31 +422,31 @@
                 })
                 .then(data => {
                     if (data.success) {
-                        // Mettre à jour les données locales
+                        // Update local data
                         notifications.forEach(notification => {
                             if (!notification.is_read) {
                                 notification.is_read = 1;
                             }
                         });
                         
-                        // Réafficher les notifications
+                        // Re-render notifications
                         renderNotifications(
                             document.querySelector('.filter-btn.active').getAttribute('data-filter'),
                             document.querySelector('.status-filter-btn.active').getAttribute('data-status')
                         );
                         
-                        showToast(`${unreadNotifications.length} notifications marquées comme lues`, 'success');
+                        showToast(`${unreadNotifications.length} notifications marked as read`, 'success');
                     } else {
-                        showToast('Erreur lors du marquage des notifications comme lues: ' + data.message, 'danger');
+                        showToast('Error marking notifications as read: ' + data.message, 'danger');
                     }
                 })
                 .catch(error => {
-                    console.error('Erreur:', error);
-                    showToast('Erreur lors du marquage des notifications comme lues', 'danger');
+                    console.error('Error:', error);
+                    showToast('Error marking notifications as read', 'danger');
                 });
             }
             
-            // Rediriger vers les détails en fonction du type de notification
+            // Redirect to details based on notification type
             function viewRelatedDetails(relatedId, type) {
                 let url = '';
                 
@@ -461,15 +461,15 @@
                         url = '../medical_notes.php?id=' + relatedId;
                         break;
                     default:
-                        // Pour les autres types ou si l'URL n'est pas définie
-                        showToast('Détails non disponibles pour ce type de notification', 'info');
+                        // For other types or if URL is not defined
+                        showToast('Details not available for this type of notification', 'info');
                         return;
                 }
                 
                 window.location.href = url;
             }
             
-            // Écouteurs d'événements pour les boutons de filtre
+            // Event listeners for filter buttons
             document.querySelectorAll('.filter-btn').forEach(button => {
                 button.addEventListener('click', function() {
                     document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
@@ -480,7 +480,7 @@
                 });
             });
             
-            // Écouteurs d'événements pour les boutons de filtre de statut
+            // Event listeners for status filter buttons
             document.querySelectorAll('.status-filter-btn').forEach(button => {
                 button.addEventListener('click', function() {
                     document.querySelectorAll('.status-filter-btn').forEach(btn => btn.classList.remove('active'));
@@ -491,28 +491,28 @@
                 });
             });
             
-            // Bouton "Tout marquer comme lu"
+            // "Mark all as read" button
             document.getElementById('markAllRead').addEventListener('click', function() {
-                if (confirm('Êtes-vous sûr de vouloir marquer toutes les notifications comme lues ?')) {
+                if (confirm('Are you sure you want to mark all notifications as read?')) {
                     markAllNotificationsAsRead();
                 }
             });
             
-            // Bouton "Actualiser"
+            // "Refresh" button
             document.getElementById('refreshNotifications').addEventListener('click', function() {
                 fetchNotifications();
-                showToast('Actualisation des notifications...', 'info');
+                showToast('Refreshing notifications...', 'info');
             });
             
-            // Délégation d'événements pour les boutons dynamiques
+            // Event delegation for dynamic buttons
             document.getElementById('notifications-container').addEventListener('click', function(e) {
-                // Bouton "Marquer comme lu"
+                // "Mark as read" button
                 if (e.target.classList.contains('mark-read')) {
                     const id = parseInt(e.target.getAttribute('data-id'));
                     markNotificationAsRead(id);
                 }
                 
-                // Bouton "Voir les détails"
+                // "View details" button
                 if (e.target.classList.contains('view-related')) {
                     const relatedId = e.target.getAttribute('data-id');
                     const type = e.target.getAttribute('data-type');
@@ -520,7 +520,7 @@
                 }
             });
             
-            // Récupération initiale des notifications
+            // Initial fetch of notifications
             fetchNotifications();
         });
     </script>

@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="../css/main.css">  
     <link rel="stylesheet" href="../css/admin.css">
         
-<title>Rendez-Vous</title>
+<title>Appointments</title>
 <style>
     .popup{
         animation: transitionIn-Y-bottom 0.5s;
@@ -141,7 +141,7 @@ include("../connection.php");
                        </td>
 
 <td width="5%" style="text-align: center;">
-Date :
+Date:
 </td>
 <td width="30%">
 <form action="" method="post">
@@ -150,11 +150,11 @@ Date :
 
 </td>
 <td width="5%" style="text-align: center;">
-Médecin :
+Doctor:
 </td>
 <td width="30%">
 <select name="docid" id="" class="box filter-container-items" style="width:90% ;height: 37px;margin: 0;" >
-    <option value="" disabled selected hidden>Choisissez un médecin dans la liste</option><br/>
+    <option value="" disabled selected hidden>Choose a Doctor from the list</option><br/>
         
     <?php 
      
@@ -173,7 +173,7 @@ Médecin :
 </select>
 </td>
 <td width="12%">
-    <input type="submit"  name="filter" value=" Filtrer" class=" btn-primary-soft btn button-icon btn-filter"  style="padding: 15px; margin :0;width:100%">
+    <input type="submit"  name="filter" value=" Filter" class=" btn-primary-soft btn button-icon btn-filter"  style="padding: 15px; margin :0;width:100%">
     </form>
 </td>
 
@@ -227,40 +227,40 @@ Médecin :
         <thead>
         <tr>
                 <th class="table-headin">
-                    Nom du Patient
+                    Patient Name
                 </th>
                 <th class="table-headin">
                     
-                    Numéro de Rendez-Vous
+                    Appointment number
                     
                 </th>
                
                 
                 <th class="table-headin">
-                    Médecin
+                    Doctor
                 </th>
                 <th class="table-headin">
                     
                 
-                    Titre de la Session
+                    Session Title
                     
                     </th>
                 
                 <th class="table-headin" style="font-size:10px">
                     
-                    Date & Heure de la Session
+                    Session Date & Time
                     
                 </th>
                 
                 <th class="table-headin">
                     
-                    Date du Rendez-Vous
+                    Appointment Date
                     
                 </th>
                 
                 <th class="table-headin">
                     
-                    Actions
+                    Events
                     
                 </tr>
         </thead>
@@ -279,8 +279,8 @@ Médecin :
                     <img src="../img/notfound.svg" width="25%">
                     
                     <br>
-                    <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">Aucun résultat correspondant à vos critères !</p>
-                    <a class="non-style-link" href="appointment.php"><button  class="login-btn btn-primary-soft btn"  style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Afficher tous les Rendez-Vous &nbsp;</font></button>
+                    <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">We couldnt find anything related to your keywords!</p>
+                    <a class="non-style-link" href="appointment.php"><button  class="login-btn btn-primary-soft btn"  style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Show all Appointments &nbsp;</font></button>
                     </a>
                     </center>
                     <br><br><br><br>
@@ -328,7 +328,7 @@ Médecin :
                         
                         <!--<a href="?action=view&id='.$appoid.'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-view"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">View</font></button></a>
                        &nbsp;&nbsp;&nbsp;-->
-                       <a href="?action=drop&id='.$appoid.'&name='.$pname.'&session='.$title.'&apponum='.$apponum.'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-delete"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">Annuler</font></button></a>
+                       <a href="?action=drop&id='.$appoid.'&name='.$pname.'&session='.$title.'&apponum='.$apponum.'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-delete"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">Cancel</font></button></a>
                        &nbsp;&nbsp;&nbsp;</div>
                         </td>
                     </tr>';
@@ -367,29 +367,29 @@ if($_GET){
                         </tr>
                         <tr>
                             <td>
-                                <p style="padding: 0;margin: 0;text-align: left;font-size: 25px;font-weight: 500;">Ajouter une nouvelle session.</p><br>
+                                <p style="padding: 0;margin: 0;text-align: left;font-size: 25px;font-weight: 500;">Add New Session.</p><br>
                             </td>
                         </tr>
                         <tr>
                             <td class="label-td" colspan="2">
                             <form action="add-session.php" method="POST" class="add-new-form">
-                                <label for="title" class="form-label">Titre de la session : </label>
+                                <label for="title" class="form-label">Session Title : </label>
                             </td>
                         </tr>
                         <tr>
                             <td class="label-td" colspan="2">
-                                <input type="text" name="title" class="input-text" placeholder="Nom de cette session" required><br>
+                                <input type="text" name="title" class="input-text" placeholder="Name of this Session" required><br>
                             </td>
                         </tr>
                         <tr>
                             <td class="label-td" colspan="2">
-                                <label for="docid" class="form-label">Choisir un médecin : </label>
+                                <label for="docid" class="form-label">Select Doctor: </label>
                             </td>
                         </tr>
                         <tr>
                             <td class="label-td" colspan="2">
                                 <select name="docid" id="" class="box" >
-                                <option value="" disabled selected hidden>Choisir un médecin dans la liste</option><br/>';
+                                <option value="" disabled selected hidden>Choose a Doctor from the list</option><br/>';
 
                                 $list11 = $database->query("select  * from  doctor;");
 
@@ -405,17 +405,17 @@ if($_GET){
                         </tr>
                         <tr>
                             <td class="label-td" colspan="2">
-                                <label for="nop" class="form-label">Nombre de patients / Numéros de rendez-vous : </label>
+                                <label for="nop" class="form-label">Number of Patients/Appointment Numbers : </label>
                             </td>
                         </tr>
                         <tr>
                             <td class="label-td" colspan="2">
-                                <input type="number" name="nop" class="input-text" min="0"  placeholder="Le nombre final de rendez-vous dépend de ce nombre" required><br>
+                                <input type="number" name="nop" class="input-text" min="0"  placeholder="The final appointment number for this session depends on this number" required><br>
                             </td>
                         </tr>
                         <tr>
                             <td class="label-td" colspan="2">
-                                <label for="date" class="form-label">Date de la session : </label>
+                                <label for="date" class="form-label">Session Date: </label>
                             </td>
                         </tr>
                         <tr>
@@ -425,18 +425,18 @@ if($_GET){
                         </tr>
                         <tr>
                             <td class="label-td" colspan="2">
-                                <label for="time" class="form-label">Heure de la session : </label>
+                                <label for="time" class="form-label">Session Time: </label>
                             </td>
                         </tr>
                         <tr>
                             <td class="label-td" colspan="2">
-                                <input type="time" name="time" class="input-text" placeholder="Heure" required><br>
+                                <input type="time" name="time" class="input-text" placeholder="Time" required><br>
                             </td>
                         </tr>
                         <tr>
                             <td colspan="2">
-                                <input type="reset" value="Réinitialiser" class="login-btn btn-primary-soft btn" >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                <input type="submit" value="Programmer cette session" class="login-btn btn-primary btn" name="shedulesubmit">
+                                <input type="reset" value="Reset" class="login-btn btn-primary-soft btn" >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                <input type="submit" value="Place this Session" class="login-btn btn-primary btn" name="shedulesubmit">
                             </td>
                         </tr>
                         </form>
@@ -455,10 +455,10 @@ if($_GET){
                 <div class="popup">
                 <center>
                 <br><br>
-                    <h2>Session programmée.</h2>
+                    <h2>Session Placed.</h2>
                     <a class="close" href="schedule.php">&times;</a>
                     <div class="content">
-                    La session <strong>'.substr($titleget,0,40).'</strong> a été programmée.<br><br>
+                    '.substr($titleget,0,40).' Session Placed.<br><br>
                     </div>
                     <div style="display: flex;justify-content: center;">
                     <a href="schedule.php" class="non-style-link">
@@ -480,17 +480,17 @@ if($_GET){
         <div id="popup1" class="overlay">
                 <div class="popup">
                 <center>
-                    <h2>Êtes-vous sûr ?</h2>
+                    <h2>Are you sure?</h2>
                     <a class="close" href="appointment.php">&times;</a>
                     <div class="content">
-                        Voulez-vous supprimer ce rendez-vous ?<br><br>
-                        Patient : &nbsp;<b>'.substr($nameget,0,40).'</b><br>
-                        Numéro du rendez-vous : <b>'.substr($apponum,0,40).'</b><br><br>
+                        You want to delete this record?<br><br>
+                        Patient Name: &nbsp;<b>'.substr($nameget,0,40).'</b><br>
+                        Appointment number &nbsp; : <b>'.substr($apponum,0,40).'</b><br><br>
                     </div>
                     <div style="display: flex;justify-content: center;">
                     <a href="delete-appointment.php?id='.$id.'" class="non-style-link">
                         <button class="btn-primary btn" style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;">
-                            <font class="tn-in-text">&nbsp;Oui&nbsp;</font>
+                            <font class="tn-in-text">&nbsp;Yes&nbsp;</font>
                         </button>
                     </a>&nbsp;&nbsp;&nbsp;
                     <a href="appointment.php" class="non-style-link">
@@ -519,18 +519,18 @@ if($_GET){
         <div id="popup1" class="overlay">
                 <div class="popup">
                 <center>
-                    <h2>Détails du médecin</h2>
+                    <h2>View Details</h2>
                     <a class="close" href="doctors.php">&times;</a>
                     <div style="display: flex;justify-content: center;">
                     <table width="80%" class="sub-table scrolldown add-doc-form-container" border="0">
                         <tr>
                             <td>
-                                <p style="padding: 0;margin: 0;text-align: left;font-size: 25px;font-weight: 500;">Voir les détails</p><br><br>
+                                <p style="padding: 0;margin: 0;text-align: left;font-size: 25px;font-weight: 500;">View Details</p><br><br>
                             </td>
                         </tr>
                         <tr>
                             <td class="label-td" colspan="2">
-                                <label for="name" class="form-label">Nom : </label>
+                                <label for="name" class="form-label">Name: </label>
                             </td>
                         </tr>
                         <tr>
@@ -540,7 +540,7 @@ if($_GET){
                         </tr>
                         <tr>
                             <td class="label-td" colspan="2">
-                                <label for="Email" class="form-label">Email : </label>
+                                <label for="Email" class="form-label">Email: </label>
                             </td>
                         </tr>
                         <tr>
@@ -550,7 +550,7 @@ if($_GET){
                         </tr>
                         <tr>
                             <td class="label-td" colspan="2">
-                                <label for="nic" class="form-label">NIC : </label>
+                                <label for="nic" class="form-label">NIC: </label>
                             </td>
                         </tr>
                         <tr>
@@ -560,7 +560,7 @@ if($_GET){
                         </tr>
                         <tr>
                             <td class="label-td" colspan="2">
-                                <label for="Tele" class="form-label">Téléphone : </label>
+                                <label for="Tele" class="form-label">Telephone: </label>
                             </td>
                         </tr>
                         <tr>
@@ -570,7 +570,7 @@ if($_GET){
                         </tr>
                         <tr>
                             <td class="label-td" colspan="2">
-                                <label for="spec" class="form-label">Spécialités : </label>
+                                <label for="spec" class="form-label">Specialties: </label>
                             </td>
                         </tr>
                         <tr>

@@ -67,7 +67,7 @@ $stmt_main->execute();
 $result = $stmt_main->get_result();
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -76,7 +76,7 @@ $result = $stmt_main->get_result();
     <link rel="stylesheet" href="../css/main.css">  
     <link rel="stylesheet" href="../css/admin.css">
         
-<title>Planning</title>
+<title>Sessions</title>
 <style>
     .popup{
         animation: transitionIn-Y-bottom 0.5s;
@@ -104,7 +104,7 @@ $result = $stmt_main->get_result();
                          </tr>
                          <tr>
                              <td colspan="2">
-                                 <a href="../logout.php" ><input type="button" value="Déconnexion" class="logout-btn btn-primary-soft btn"></a>
+                                 <a href="../logout.php" ><input type="button" value="Se déconnecter" class="logout-btn btn-primary-soft btn"></a>
                              </td>
                          </tr>
                      </table>
@@ -117,24 +117,24 @@ $result = $stmt_main->get_result();
              </tr>
              <tr class="menu-row">
                  <td class="menu-btn menu-icon-appoinment  ">
-                     <a href="appointment.php" class="non-style-link-menu"><div><p class="menu-text">Mes rendez-vous</p></div></a>
+                     <a href="appointment.php" class="non-style-link-menu"><div><p class="menu-text">Mes Rendez-vous</p></div></a>
                  </td>
              </tr>
              
              <tr class="menu-row" >
                  <td class="menu-btn menu-icon-session menu-active menu-icon-session-active">
-                     <a href="schedule.php" class="non-style-link-menu non-style-link-menu-active"><div><p class="menu-text">Mes séances</p></div></a>
+                     <a href="schedule.php" class="non-style-link-menu non-style-link-menu-active"><div><p class="menu-text">Mes Séances</p></div></a>
                  </td>
              </tr>
              <tr class="menu-row" >
                  <td class="menu-btn menu-icon-patient">
-                     <a href="patient.php" class="non-style-link-menu"><div><p class="menu-text">Mes patients</p></div></a>
+                     <a href="patient.php" class="non-style-link-menu"><div><p class="menu-text">Mes Patients</p></div></a>
                  </td>
              </tr>
                              <!-- NEW: Create Prescription Option -->
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-prescription">
-                        <a href="create_prescription.php" class="non-style-link-menu"><div><p class="menu-text">Créer Ordonnance</p></div></a>
+                        <a href="create_prescription.php" class="non-style-link-menu"><div><p class="menu-text">Créer une Ordonnance</p></div></a>
                     </td>
                 </tr>
                 
@@ -159,7 +159,7 @@ $result = $stmt_main->get_result();
                     <a href="schedule.php" ><button  class="login-btn btn-primary-soft btn btn-icon-back"  style="padding-top:11px;padding-bottom:11px;margin-left:20px;width:125px"><font class="tn-in-text">Retour</font></button></a>
                     </td>
                     <td>
-                        <p style="font-size: 23px;padding-left:12px;font-weight: 600;">Mes séances</p>
+                        <p style="font-size: 23px;padding-left:12px;font-weight: 600;">Mes Séances</p>
                                            
                     </td>
                     <td width="15%">
@@ -179,7 +179,7 @@ $result = $stmt_main->get_result();
                 </tr>
                 <tr>
                     <td colspan="4" style="padding-top:10px;width: 100%;" >
-                        <p class="heading-main12" style="margin-left: 45px;font-size:18px;color:rgb(49, 49, 49)">Mes séances (<?php echo htmlspecialchars($list110->num_rows); ?>) </p>
+                        <p class="heading-main12" style="margin-left: 45px;font-size:18px;color:rgb(49, 49, 49)">Mes Séances (<?php echo htmlspecialchars($list110->num_rows); ?>) </p>
                     </td>
                 </tr>
                 <tr>
@@ -189,7 +189,7 @@ $result = $stmt_main->get_result();
                         <tr>
                            <td width="10%"></td> 
                         <td width="5%" style="text-align: center;">
-                        Date :
+                        Date:
                         </td>
                         <td width="30%">
                         <form action="" method="post">
@@ -212,9 +212,9 @@ $result = $stmt_main->get_result();
                         <thead>
                         <tr>
                                 <th class="table-headin">Titre de la séance</th>
-                                <th class="table-headin">Date & heure prévues</th>
+                                <th class="table-headin">Date et heure prévues</th>
                                 <th class="table-headin">Nombre max de réservations</th>
-                                <th class="table-headin">Actions</th>
+                                <th class="table-headin">Événements</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -226,7 +226,7 @@ $result = $stmt_main->get_result();
                                     <center>
                                     <img src="../img/notfound.svg" width="25%">
                                     <br>
-                                    <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">Nous n\'avons rien trouvé en rapport avec vos critères !</p>
+                                    <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">Nous navons rien trouvé correspondant à vos mots-clés !</p>
                                     <a href="schedule.php" class="non-style-link"><button type="button" class="login-btn btn-primary-soft btn" style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Afficher toutes les séances &nbsp;</button></a>
                                     </center>
                                     <br><br><br><br>
@@ -248,7 +248,7 @@ $result = $stmt_main->get_result();
                                         <td style="text-align:center;">'.htmlspecialchars($nop).'</td>
                                         <td>
                                         <div style="display:flex;justify-content: center;">
-                                        <a href="?action=view&id='.$scheduleid.'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-view"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">Voir</font></button></a>
+                                        <a href="?action=view&id='.$scheduleid.'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-view"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">Afficher</font></button></a>
                                        &nbsp;&nbsp;&nbsp;
                                        <a href="?action=drop&id='.$scheduleid.'&name='.urlencode($title).'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-delete"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">Annuler la séance</font></button></a>
                                         </div>
@@ -282,7 +282,7 @@ $result = $stmt_main->get_result();
                         <h2>Êtes-vous sûr ?</h2>
                         <a class="close" href="schedule.php">&times;</a>
                         <div class="content">
-                            Vous voulez supprimer cet enregistrement<br>('.htmlspecialchars(substr($nameget,0,40)).').
+                            Voulez-vous supprimer cet enregistrement<br>('.htmlspecialchars(substr($nameget,0,40)).').
                         </div>
                         <div style="display: flex;justify-content: center;">
                         <a href="delete-session.php?id='.$id.'" class="non-style-link"><button  class="btn-primary btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"><font class="tn-in-text">&nbsp;Oui&nbsp;</font></button></a>&nbsp;&nbsp;&nbsp;
@@ -307,7 +307,7 @@ $result = $stmt_main->get_result();
                         <h2>Accès refusé</h2>
                         <a class="close" href="schedule.php">&times;</a>
                         <div class="content">
-                            Vous n\'avez pas accès à cette séance.
+                            You do not have access to this session.
                         </div>
                     </center>
                 </div>
@@ -345,7 +345,7 @@ $result = $stmt_main->get_result();
                             
                                 <tr>
                                     <td>
-                                        <p style="padding: 0;margin: 0;text-align: left;font-size: 25px;font-weight: 500;">Voir les détails.</p><br><br>
+                                        <p style="padding: 0;margin: 0;text-align: left;font-size: 25px;font-weight: 500;">Détails de la vue.</p><br><br>
                                     </td>
                                 </tr>
                                 
@@ -403,14 +403,14 @@ $result = $stmt_main->get_result();
                                      <table width="100%" class="sub-table scrolldown" border="0">
                                      <thead>
                                      <tr>   
-                                            <th class="table-headin">
+                                             <th class="table-headin">
                                                  ID du patient
                                              </th>
                                              <th class="table-headin">
                                                  Nom du patient
                                              </th>
                                              <th class="table-headin">
-                                                 Numéro du rendez-vous
+                                                 Numéro de rendez-vous
                                              </th>
                                              <th class="table-headin">
                                                  Téléphone du patient
@@ -425,7 +425,7 @@ $result = $stmt_main->get_result();
                                                  <center>
                                                  <img src="../img/notfound.svg" width="25%">
                                                  <br>
-                                                 <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">Nous n\'avons rien trouvé en rapport avec vos critères !</p>
+                                                 <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">Nous navons rien trouvé correspondant à vos mots-clés !</p>
                                                  <a class="non-style-link" href="appointment.php"><button class="login-btn btn-primary-soft btn"  style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Afficher tous les rendez-vous &nbsp;</button>
                                                  </a>
                                                  </center>

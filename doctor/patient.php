@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -60,7 +60,7 @@ $username=$userfetch["docname"];
                     </tr>
                     <tr>
                         <td colspan="2">
-                            <a href="../logout.php" ><input type="button" value="Se Déconnecter" class="logout-btn btn-primary-soft btn"></a>
+                            <a href="../logout.php" ><input type="button" value="Se déconnecter" class="logout-btn btn-primary-soft btn"></a>
                         </td>
                 </table>
             </td>
@@ -72,31 +72,31 @@ $username=$userfetch["docname"];
         </tr>
         <tr class="menu-row">
             <td class="menu-btn menu-icon-appoinment">
-                <a href="appointment.php" class="non-style-link-menu"><div><p class="menu-text">Mes Rendez-vous</p></div></a>
+                <a href="appointment.php" class="non-style-link-menu"><div><p class="menu-text">Mes rendez-vous</p></div></a>
             </td>
         </tr>
         
         <tr class="menu-row" >
             <td class="menu-btn menu-icon-session">
-                <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">Mes Sessions</p></div></a>
+                <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">Mes séances</p></div></a>
             </td>
         </tr>
         <tr class="menu-row" >
             <td class="menu-btn menu-icon-patient menu-active menu-icon-patient-active">
-                <a href="patient.php" class="non-style-link-menu  non-style-link-menu-active"><div><p class="menu-text">Mes Patients</p></div></a>
+                <a href="patient.php" class="non-style-link-menu  non-style-link-menu-active"><div><p class="menu-text">Mes patients</p></div></a>
             </td>
         </tr>
                         <!-- NEW: Create Prescription Option -->
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-prescription">
-                        <a href="create_prescription.php" class="non-style-link-menu"><div><p class="menu-text">Créer Ordonnance</p></div></a>
+                        <a href="create_prescription.php" class="non-style-link-menu"><div><p class="menu-text">Créer une ordonnance</p></div></a>
                     </td>
                 </tr>
                 
                 <!-- UPDATED: Medical Record Option -->
                 <tr class="menu-row">
                     <td class="menu-btn menu-icon-medical-record">
-                        <a href="medical_record.php" class="non-style-link-menu"><div><p class="menu-text">Dossier Médical</p></div></a>
+                        <a href="medical_record.php" class="non-style-link-menu"><div><p class="menu-text">Dossier médical</p></div></a>
                     </td>
                 </tr>
         <tr class="menu-row" >
@@ -108,8 +108,8 @@ $username=$userfetch["docname"];
 </div>
 
 <?php
-$selecttype="Mes";
-$current="Mes patients seulement";
+$selecttype="My";
+$current="My Patients Only";
 
 if($_POST){
 
@@ -117,23 +117,23 @@ if($_POST){
         $keyword=$_POST["search12"];
         
         $sqlmain= "select * from patient where pemail='$keyword' or pname='$keyword' or pname like '$keyword%' or pname like '%$keyword' or pname like '%$keyword%' ";
-        $selecttype="Mes";
+        $selecttype="My";
     }
     
     if(isset($_POST["filter"])){
         if($_POST["showonly"]=='all'){
             $sqlmain= "select * from patient";
-            $selecttype="Tous";
-            $current="Tous les patients";
+            $selecttype="All";
+            $current="All Patients";
         }else{
             $sqlmain= "select * from appointment inner join patient on patient.pid=appointment.pid inner join schedule on schedule.scheduleid=appointment.scheduleid where schedule.docid=$userid;";
-            $selecttype="Mes";
-            $current="Mes patients seulement";
+            $selecttype="My";
+            $current="My Patients Only";
         }
     }
 }else{
     $sqlmain= "select * from appointment inner join patient on patient.pid=appointment.pid inner join schedule on schedule.scheduleid=appointment.scheduleid where schedule.docid=$userid;";
-    $selecttype="Mes";
+    $selecttype="My";
 }
 ?>
 
@@ -238,7 +238,7 @@ if($_POST){
                                     <center>
                                     <img src="../img/notfound.svg" width="25%">
                                     <br>
-                                    <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">Nous n\'avons rien trouvé correspondant à vos mots-clés !</p>
+                                    <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">Nous navons rien trouvé correspondant à vos mots-clés !</p>
                                     <a class="non-style-link" href="patient.php"><button class="login-btn btn-primary-soft btn" style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Afficher tous les patients &nbsp;</button></a>
                                     </center>
                                     <br><br><br><br>
@@ -264,7 +264,7 @@ if($_POST){
                                                 <div style="display:flex;justify-content: center;">
                                                     <a href="?action=view&id='.$pid.'" class="non-style-link">
                                                         <button class="btn-primary-soft btn button-icon btn-view" style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;">
-                                                            <font class="tn-in-text">Voir</font>
+                                                            <font class="tn-in-text">Afficher</font>
                                                         </button>
                                                     </a>
                                                 </div>

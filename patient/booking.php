@@ -4,7 +4,7 @@ session_start();
 if(isset($_SESSION["user"])){
     if(($_SESSION["user"])=="" or $_SESSION['usertype']!='p'){
         header("location: ../login.php");
-    } else {
+    }else{
         $useremail=$_SESSION["user"];
     }
 } else {
@@ -24,7 +24,7 @@ $userfetch=$result->fetch_assoc();
 $userid= $userfetch["pid"];
 $username=$userfetch["pname"];
 
-// Check if schedule ID is provided
+//check if schedule id is provided
 if(!isset($_GET['id']) || empty($_GET['id'])){
     header("location: schedule.php");
     exit();
@@ -32,7 +32,7 @@ if(!isset($_GET['id']) || empty($_GET['id'])){
 
 $scheduleid = $_GET['id'];
 
-// Get schedule details
+//get schedule details
 $sql_schedule = "SELECT s.*, d.docname, d.specialties, spec.sname as specialty_name 
                  FROM schedule s 
                  JOIN doctor d ON s.docid = d.docid 
@@ -50,7 +50,7 @@ if($schedule_result->num_rows == 0){
 
 $schedule = $schedule_result->fetch_assoc();
 
-// Get available time slots for this schedule
+//get available time slots for this schedule
 $sql_slots = "SELECT 
                 TIME_FORMAT(s.start_time, '%H:%i') as schedule_start,
                 TIME_FORMAT(s.end_time, '%H:%i') as schedule_end,
@@ -69,11 +69,11 @@ $stmt->execute();
 $slots_result = $stmt->get_result();
 $slots_info = $slots_result->fetch_assoc();
 
-// Calculate available time slots
+//calculate available time slots
 $available_slots = [];
 $start_time = strtotime($slots_info['schedule_start']);
 $end_time = strtotime($slots_info['schedule_end']);
-$slot_duration = $slots_info['slot_duration'] * 60; // Convert to seconds
+$slot_duration = $slots_info['slot_duration'] * 60; //convert to seconds
 
 $current_time = $start_time;
 while ($current_time + $slot_duration <= $end_time) {
@@ -81,7 +81,7 @@ while ($current_time + $slot_duration <= $end_time) {
     $slot_end = date('H:i:s', $current_time + $slot_duration);
     
     // Check how many appointments already exist for this time slot
-    $sql_count = "SELECT COUNT(*) as count FROM appointment 
+    $sql_count = "SELECT COUNT(*) as count FROM appointment
                   WHERE scheduleid = ? AND appodate = ? AND start_time = ?";
     $stmt = $database->prepare($sql_count);
     $stmt->bind_param("iss", $scheduleid, $slots_info['scheduledate'], $slot_start);
@@ -100,14 +100,14 @@ while ($current_time + $slot_duration <= $end_time) {
     $current_time += $slot_duration;
 }
 
-// Handle form submission
+//handle form submission
 $booking_success = false;
 $error_message = '';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['book_appointment'])) {
     $selected_time = $_POST['appointment_time'];
     
-    // Validate selected time
+    //validate selected time
     $valid_time = false;
     foreach ($available_slots as $slot) {
         if ($slot['start'] == $selected_time) {
@@ -117,9 +117,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['book_appointment'])) {
     }
     
     if (!$valid_time) {
-        $error_message = "Veuillez sélectionner un créneau horaire valide.";
+        $error_message = "Please select a valid time slot.";
     } else {
-        // Get next appointment number
+        //get next appointment number
         $sql_next_num = "SELECT COALESCE(MAX(apponum), 0) + 1 as next_num 
                          FROM appointment 
                          WHERE scheduleid = ? AND appodate = ?";
@@ -129,10 +129,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['book_appointment'])) {
         $next_num_result = $stmt->get_result();
         $next_num = $next_num_result->fetch_assoc()['next_num'];
         
-        // Calculate end time
+        //calculate end time
         $end_time = date('H:i:s', strtotime($selected_time) + ($slot_duration));
         
-        // Insert appointment
+        //insert appointment
         $sql_insert = "INSERT INTO appointment (pid, apponum, scheduleid, appodate, start_time, end_time, status) 
                        VALUES (?, ?, ?, ?, ?, ?, 'scheduled')";
         $stmt = $database->prepare($sql_insert);
@@ -142,22 +142,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['book_appointment'])) {
             $appointment_id = $database->insert_id;
             $booking_success = true;
             
-            // Create notification
-            $notification_msg = "Nouveau rendez-vous réservé avec Dr. " . $schedule['docname'] . " le " . $slots_info['scheduledate'] . " à " . substr($selected_time, 0, 5);
+            //create notification
+            $notification_msg = "New appointment booked with Dr. " . $schedule['docname'] . " on " . $slots_info['scheduledate'] . " at " . substr($selected_time, 0, 5);
             $sql_notif = "INSERT INTO notifications (user_id, user_type, title, message, type, related_id, priority) 
-                          VALUES (?, 'patient', 'Rendez-vous confirmé', ?, 'appointment', ?, 'medium')";
+                          VALUES (?, 'patient', 'Appointment confirmed', ?, 'appointment', ?, 'medium')";
             $stmt = $database->prepare($sql_notif);
             $stmt->bind_param("isi", $userid, $notification_msg, $appointment_id);
             $stmt->execute();
         } else {
-            $error_message = "Erreur lors de la réservation. Veuillez réessayer.";
+            $error_message = "Error during booking. Please try again.";
         }
     }
 }
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -165,7 +165,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['book_appointment'])) {
     <link rel="stylesheet" href="../css/animations.css">  
     <link rel="stylesheet" href="../css/main.css">  
     <link rel="stylesheet" href="../css/admin.css">
-    <title>Réservation</title>
+    <title>Booking</title>
     <style>
         .popup {
             animation: transitionIn-Y-bottom 0.5s;
@@ -212,7 +212,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['book_appointment'])) {
                         </tr>
                         <tr>
                             <td colspan="2">
-                                <a href="../logout.php"><input type="button" value="Déconnexion" class="logout-btn btn-primary-soft btn"></a>
+                                <a href="../logout.php"><input type="button" value="Log out" class="logout-btn btn-primary-soft btn"></a>
                             </td>
                         </tr>
                     </table>
@@ -220,27 +220,27 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['book_appointment'])) {
             </tr>
             <tr class="menu-row">
                 <td class="menu-btn menu-icon-home">
-                    <a href="index.php" class="non-style-link-menu"><div><p class="menu-text">Accueil</p></div></a>
+                    <a href="index.php" class="non-style-link-menu"><div><p class="menu-text">Home</p></div></a>
                 </td>
             </tr>
             <tr class="menu-row">
                 <td class="menu-btn menu-icon-doctor">
-                    <a href="doctors.php" class="non-style-link-menu"><div><p class="menu-text">Tous les médecins</p></div></a>
+                    <a href="doctors.php" class="non-style-link-menu"><div><p class="menu-text">All Doctors</p></div></a>
                 </td>
             </tr>
             <tr class="menu-row">
                 <td class="menu-btn menu-icon-session">
-                    <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">Sessions programmées</p></div></a>
+                    <a href="schedule.php" class="non-style-link-menu"><div><p class="menu-text">Scheduled Sessions</p></div></a>
                 </td>
             </tr>
             <tr class="menu-row">
                 <td class="menu-btn menu-icon-appoinment menu-active menu-icon-appoinment-active">
-                    <a href="appointment.php" class="non-style-link-menu non-style-link-menu-active"><div><p class="menu-text">Mes réservations</p></div></a>
+                    <a href="appointment.php" class="non-style-link-menu non-style-link-menu-active"><div><p class="menu-text">My Bookings</p></div></a>
                 </td>
             </tr>
             <tr class="menu-row">
                 <td class="menu-btn menu-icon-settings">
-                    <a href="settings.php" class="non-style-link-menu"><div><p class="menu-text">Paramètres</p></div></a>
+                    <a href="settings.php" class="non-style-link-menu"><div><p class="menu-text">Settings</p></div></a>
                 </td>
             </tr>
         </table>
@@ -250,13 +250,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['book_appointment'])) {
         <table border="0" width="100%" style="border-spacing:0;margin:0;padding:0;margin-top:25px;">
             <tr>
                 <td width="13%">
-                    <a href="schedule.php"><button class="login-btn btn-primary-soft btn btn-icon-back" style="padding:11px 0;margin-left:20px;width:125px">Retour</button></a>
+                    <a href="schedule.php"><button class="login-btn btn-primary-soft btn btn-icon-back" style="padding:11px 0;margin-left:20px;width:125px">Back</button></a>
                 </td>
                 <td>
-                    <p style="font-size:23px;padding-left:12px;font-weight:600;">Réserver un rendez-vous</p>
+                    <p style="font-size:23px;padding-left:12px;font-weight:600;">Book an Appointment</p>
                 </td>
                 <td width="15%">
-                    <p style="font-size:14px;color:rgb(119,119,119);text-align:right;">Date du jour</p>
+                    <p style="font-size:14px;color:rgb(119,119,119);text-align:right;">Today's Date</p>
                     <p class="heading-sub12" style="padding:0;margin:0;"><?php echo date('Y-m-d'); ?></p>
                 </td>
                 <td width="10%">
@@ -265,7 +265,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['book_appointment'])) {
             </tr>
             <tr>
                 <td colspan="4" style="padding-top:10px;width:100%;">
-                    <p class="heading-main12" style="margin-left:45px;font-size:18px;color:rgb(49,49,49)">Détails de la session</p>
+                    <p class="heading-main12" style="margin-left:45px;font-size:18px;color:rgb(49,49,49)">Session Details</p>
                 </td>
             </tr>
             <tr>
@@ -275,40 +275,40 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['book_appointment'])) {
                             <?php if ($booking_success): ?>
                                 <div class="popup" style="text-align:center;">
                                     <br><br>
-                                    <h2 style="color:#28a745;">Réservation réussie !</h2>
-                                    <p>Votre rendez-vous a été confirmé avec succès.</p>
-                                    <p><strong>Médecin:</strong> Dr. <?php echo $schedule['docname']; ?> (<?php echo $schedule['specialty_name']; ?>)</p>
+                                    <h2 style="color:#28a745;">Booking Successful!</h2>
+                                    <p>Your appointment has been successfully confirmed.</p>
+                                    <p><strong>Doctor:</strong> Dr. <?php echo $schedule['docname']; ?> (<?php echo $schedule['specialty_name']; ?>)</p>
                                     <p><strong>Date:</strong> <?php echo $slots_info['scheduledate']; ?></p>
-                                    <p><strong>Heure:</strong> <?php echo substr($selected_time, 0, 5); ?></p>
+                                    <p><strong>Time:</strong> <?php echo substr($selected_time, 0, 5); ?></p>
                                     <br>
                                     <a href="appointment.php" class="non-style-link">
-                                        <button class="login-btn btn-primary btn" style="padding:10px 25px;">Voir mes rendez-vous</button>
+                                        <button class="login-btn btn-primary btn" style="padding:10px 25px;">View my appointments</button>
                                     </a>
                                     <br><br>
                                 </div>
                             <?php elseif (!empty($error_message)): ?>
                                 <div class="popup" style="text-align:center;color:#dc3545;">
                                     <br><br>
-                                    <h2>Erreur</h2>
+                                    <h2>Error</h2>
                                     <p><?php echo $error_message; ?></p>
                                     <br>
                                     <a href="booking.php?id=<?php echo $scheduleid; ?>" class="non-style-link">
-                                        <button class="login-btn btn-primary btn" style="padding:10px 25px;">Réessayer</button>
+                                        <button class="login-btn btn-primary btn" style="padding:10px 25px;">Retry</button>
                                     </a>
                                     <br><br>
                                 </div>
                             <?php else: ?>
                                 <div style="text-align:left;">
                                     <h2><?php echo $schedule['title']; ?></h2>
-                                    <p><strong>Médecin:</strong> Dr. <?php echo $schedule['docname']; ?> (<?php echo $schedule['specialty_name']; ?>)</p>
+                                    <p><strong>Doctor:</strong> Dr. <?php echo $schedule['docname']; ?> (<?php echo $schedule['specialty_name']; ?>)</p>
                                     <p><strong>Date:</strong> <?php echo $slots_info['scheduledate']; ?></p>
-                                    <p><strong>Heure de début:</strong> <?php echo substr($slots_info['schedule_start'], 0, 5); ?></p>
-                                    <p><strong>Heure de fin:</strong> <?php echo substr($slots_info['schedule_end'], 0, 5); ?></p>
-                                    <p><strong>Durée des consultations:</strong> <?php echo $slots_info['slot_duration']; ?> minutes</p>
+                                    <p><strong>Start Time:</strong> <?php echo substr($slots_info['schedule_start'], 0, 5); ?></p>
+                                    <p><strong>End Time:</strong> <?php echo substr($slots_info['schedule_end'], 0, 5); ?></p>
+                                    <p><strong>Consultation Duration:</strong> <?php echo $slots_info['slot_duration']; ?> minutes</p>
                                     
                                     <hr style="margin:20px 0;">
                                     
-                                    <h3>Choisissez un créneau horaire:</h3>
+                                    <h3>Choose a time slot:</h3>
                                     
                                     <form method="POST" action="">
                                         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:20px 0;">
@@ -317,22 +317,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['book_appointment'])) {
                                                     <input type="radio" name="appointment_time" value="<?php echo $slot['start']; ?>" 
                                                            <?php echo ($slot['available'] == 0) ? 'disabled' : 'required'; ?>>
                                                     <?php echo substr($slot['start'], 0, 5); ?><br>
-                                                    <small><?php echo $slot['available']; ?> place(s) dispo</small>
+                                                    <small><?php echo $slot['available']; ?> slot(s) available</small>
                                                 </label>
                                             <?php endforeach; ?>
                                         </div>
                                         
                                         <?php if (count($available_slots) > 0): ?>
                                             <button type="submit" name="book_appointment" class="login-btn btn-primary btn" style="padding:15px 30px;font-size:16px;">
-                                                Confirmer la réservation
+                                                Confirm booking
                                             </button>
                                         <?php else: ?>
                                             <p style="color:#dc3545;text-align:center;padding:20px;">
-                                                Aucun créneau disponible pour cette session.
+                                                No slots available for this session.
                                             </p>
                                             <a href="schedule.php" class="non-style-link">
                                                 <button type="button" class="login-btn btn-primary-soft btn" style="padding:15px 30px;">
-                                                    Retour aux sessions
+                                                    Back to sessions
                                                 </button>
                                             </a>
                                         <?php endif; ?>
@@ -354,13 +354,13 @@ document.addEventListener('DOMContentLoaded', function() {
     
     timeSlots.forEach(slot => {
         slot.addEventListener('click', function() {
-            // Remove selected class from all slots
+            // remove selected class from all slots
             timeSlots.forEach(s => s.classList.remove('selected'));
             
-            // Add selected class to clicked slot
+            // add selected class to clicked slot
             this.classList.add('selected');
             
-            // Check the radio button
+            // check the radio button
             const radio = this.querySelector('input[type="radio"]');
             if (radio) {
                 radio.checked = true;

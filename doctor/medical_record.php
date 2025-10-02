@@ -1,6 +1,6 @@
 <?php
 session_start();
-if(!isset($_SESSION["user"]) || $_SESSION['usertype']!='d'){
+if (!isset($_SESSION["user"]) || $_SESSION['usertype'] != 'd') {
     header("location: ../login.php");
     exit();
 }
@@ -8,14 +8,14 @@ if(!isset($_SESSION["user"]) || $_SESSION['usertype']!='d'){
 include("../connection.php");
 
 $useremail = $_SESSION["user"];
-$userrow = $database->query("select * from doctor where docemail='$useremail'");
+$userrow = $database->query("SELECT * FROM doctor WHERE docemail='$useremail'");
 $userfetch = $userrow->fetch_assoc();
 $userid = $userfetch["docid"];
 $username = $userfetch["docname"];
 
 // Check for prescription success message
-if(isset($_GET['prescription_success']) && $_GET['prescription_success'] == 1) {
-    $successMessage = "Prescription créée avec succès!";
+if (isset($_GET['prescription_success']) && $_GET['prescription_success'] == 1) {
+    $successMessage = "Prescription created successfully!";
 }
 
 // Initialize variables
@@ -26,56 +26,56 @@ $patientAppointments = [];
 $searchResults = [];
 
 // Check if a patient is selected via search or direct link
-if((isset($_GET['patient_id']) && !empty($_GET['patient_id'])) || (isset($_POST['patient_id']) && !empty($_POST['patient_id']))) {
+if ((isset($_GET['patient_id']) && !empty($_GET['patient_id'])) || (isset($_POST['patient_id']) && !empty($_POST['patient_id']))) {
     $patient_id = isset($_GET['patient_id']) ? $_GET['patient_id'] : $_POST['patient_id'];
     
     // Fetch patient details
     $patientQuery = $database->query("SELECT * FROM patient WHERE pid = '$patient_id'");
-    if($patientQuery && $patientQuery->num_rows > 0) {
+    if ($patientQuery && $patientQuery->num_rows > 0) {
         $selectedPatient = $patientQuery->fetch_assoc();
         
         // Fetch prescriptions for this patient by this doctor
         $prescriptionQuery = $database->query("
             SELECT p.*, d.docname 
             FROM prescriptions p 
-            INNER JOIN doctor d ON p.doctor_id = d.docid 
+            INNER JOIN doctor d ON p.doctor_id = d.docid
             WHERE p.patient_id = '$patient_id' AND p.doctor_id = '$userid'
             ORDER BY p.prescription_date DESC
         ");
         
-        if($prescriptionQuery && $prescriptionQuery->num_rows > 0) {
-            while($row = $prescriptionQuery->fetch_assoc()) {
+        if ($prescriptionQuery && $prescriptionQuery->num_rows > 0) {
+            while ($row = $prescriptionQuery->fetch_assoc()) {
                 $patientPrescriptions[] = $row;
             }
         }
         
         // Fetch medical notes for this patient by this doctor
         $notesQuery = $database->query("
-            SELECT n.*, d.docname 
-            FROM medical_notes n 
-            INNER JOIN doctor d ON n.doctor_id = d.docid 
+            SELECT n.*, d.docname
+            FROM medical_notes n
+            INNER JOIN doctor d ON n.doctor_id = d.docid
             WHERE n.patient_id = '$patient_id' AND n.doctor_id = '$userid'
             ORDER BY n.created_at DESC
         ");
         
-        if($notesQuery && $notesQuery->num_rows > 0) {
-            while($row = $notesQuery->fetch_assoc()) {
+        if ($notesQuery && $notesQuery->num_rows > 0) {
+            while ($row = $notesQuery->fetch_assoc()) {
                 $patientNotes[] = $row;
             }
         }
         
         // Fetch appointments for this patient with this doctor
         $appointmentQuery = $database->query("
-            SELECT a.*, s.title, d.docname 
-            FROM appointment a 
-            INNER JOIN schedule s ON a.scheduleid = s.scheduleid 
-            INNER JOIN doctor d ON s.docid = d.docid 
+            SELECT a.*, s.title, d.docname
+            FROM appointment a
+            INNER JOIN schedule s ON a.scheduleid = s.scheduleid
+            INNER JOIN doctor d ON s.docid = d.docid
             WHERE a.pid = '$patient_id' AND s.docid = '$userid'
-            ORDER BY a.appodate DESC, a.appotime DESC
+            ORDER BY a.appodate DESC, a.start_time DESC
         ");
         
-        if($appointmentQuery && $appointmentQuery->num_rows > 0) {
-            while($row = $appointmentQuery->fetch_assoc()) {
+        if ($appointmentQuery && $appointmentQuery->num_rows > 0) {
+            while ($row = $appointmentQuery->fetch_assoc()) {
                 $patientAppointments[] = $row;
             }
         }
@@ -83,7 +83,7 @@ if((isset($_GET['patient_id']) && !empty($_GET['patient_id'])) || (isset($_POST[
 }
 
 // Handle search form submission
-if(isset($_POST['search_patient'])) {
+if (isset($_POST['search_patient'])) {
     $search_term = $_POST['search_term'];
     
     // Search for patients by name, email, or phone
@@ -95,21 +95,21 @@ if(isset($_POST['search_patient'])) {
         LIMIT 10
     ");
     
-    if($searchQuery && $searchQuery->num_rows > 0) {
-        while($row = $searchQuery->fetch_assoc()) {
+    if ($searchQuery && $searchQuery->num_rows > 0) {
+        while ($row = $searchQuery->fetch_assoc()) {
             $searchResults[] = $row;
         }
     }
 }
 
 // Handle direct patient selection from search results
-if(isset($_POST['select_patient'])) {
+if (isset($_POST['select_patient'])) {
     $patient_id = $_POST['patient_id'];
     // The rest of the processing will happen in the section above
 }
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -816,7 +816,7 @@ if(isset($_POST['select_patient'])) {
                             </tr>
                             <tr>
                                 <td colspan="2">
-                                    <a href="../logout.php"><input type="button" value="Se déconnecter" class="logout-btn btn"></a>
+                                    <a href="../logout.php"><input type="button" value="Log out" class="logout-btn btn"></a>
                                 </td>
                             </tr>
                         </table>
@@ -826,7 +826,7 @@ if(isset($_POST['select_patient'])) {
                     <td class="menu-btn">
                         <a href="index.php" class="non-style-link-menu">
                             <i class="fas fa-chart-line"></i>
-                            <p class="menu-text">Tableau de bord</p>
+                            <p class="menu-text">Dashboard</p>
                         </a>
                     </td>
                 </tr>
@@ -834,7 +834,7 @@ if(isset($_POST['select_patient'])) {
                     <td class="menu-btn">
                         <a href="appointment.php" class="non-style-link-menu">
                             <i class="fas fa-calendar-check"></i>
-                            <p class="menu-text">Mes Rendez-vous</p>
+                            <p class="menu-text">My Appointments</p>
                         </a>
                     </td>
                 </tr>
@@ -842,7 +842,7 @@ if(isset($_POST['select_patient'])) {
                     <td class="menu-btn">
                         <a href="schedule.php" class="non-style-link-menu">
                             <i class="fas fa-clock"></i>
-                            <p class="menu-text">Mes Sessions</p>
+                            <p class="menu-text">My Sessions</p>
                         </a>
                     </td>
                 </tr>
@@ -850,7 +850,7 @@ if(isset($_POST['select_patient'])) {
                     <td class="menu-btn">
                         <a href="patient.php" class="non-style-link-menu">
                             <i class="fas fa-user-injured"></i>
-                            <p class="menu-text">Mes Patients</p>
+                            <p class="menu-text">My Patients</p>
                         </a>
                     </td>
                 </tr>
@@ -858,15 +858,15 @@ if(isset($_POST['select_patient'])) {
                     <td class="menu-btn">
                         <a href="create_prescription.php" class="non-style-link-menu">
                             <i class="fas fa-prescription"></i>
-                            <p class="menu-text">Créer Ordonnance</p>
+                            <p class="menu-text">Create Prescription</p>
                         </a>
                     </td>
                 </tr>
                 <tr class="menu-row">
                     <td class="menu-btn menu-active">
                         <a href="medical_record.php" class="non-style-link-menu">
-                            <i class="fas fa-file-medical"></i>
-                            <p class="menu-text">Dossier Médical</p>
+                            <i class="fas fa-file-medical-alt"></i>
+                            <p class="menu-text">Medical Record</p>
                         </a>
                     </td>
                 </tr>
@@ -874,7 +874,7 @@ if(isset($_POST['select_patient'])) {
                     <td class="menu-btn">
                         <a href="settings.php" class="non-style-link-menu">
                             <i class="fas fa-cog"></i>
-                            <p class="menu-text">Paramètres</p>
+                            <p class="menu-text">Settings</p>
                         </a>
                     </td>
                 </tr>
@@ -885,10 +885,10 @@ if(isset($_POST['select_patient'])) {
             <table border="0" width="100%" style="border-spacing: 0;margin:0;padding:0;">
                 <tr>
                     <td colspan="1" class="nav-bar">
-                        <p><i class="fas fa-file-medical"></i> Dossier Médical</p>
+                        <p><i class="fas fa-file-medical"></i> Medical Record</p>
                         <div class="date-display">
                             <p style="font-size: 14px;color: rgb(119, 119, 119);padding: 0;margin: 0;text-align: right;">
-                                Date du jour
+                                Today's Date
                             </p>
                             <p class="heading-sub12" style="padding: 0;margin: 0;">
                                 <?php echo date('d/m/Y'); ?>
@@ -901,7 +901,7 @@ if(isset($_POST['select_patient'])) {
                 </tr>
                 
                 <?php if(isset($successMessage)): ?>
-                <tr>
+                <tr style="width: 100%;">
                     <td>
                         <div class="alert alert-success">
                             <i class="fas fa-check-circle"></i> <?php echo $successMessage; ?>
@@ -915,15 +915,15 @@ if(isset($_POST['select_patient'])) {
                         <div class="medical-container">
                             <!-- Patient Search Section -->
                             <div class="patient-search">
-                                <h3><i class="fas fa-search"></i> Rechercher un patient</h3>
+                                <h3><i class="fas fa-search"></i> Search for a Patient</h3>
                                 <form method="POST" class="search-form" id="searchForm">
-                                    <input type="text" name="search_term" class="search-input" placeholder="Nom, email ou téléphone du patient..." value="<?php echo isset($_POST['search_term']) ? htmlspecialchars($_POST['search_term']) : ''; ?>" required>
+                                    <input type="text" name="search_term" class="search-input" placeholder="Patient's name, email, or phone..." value="<?php echo isset($_POST['search_term']) ? htmlspecialchars($_POST['search_term']) : ''; ?>" required>
                                     <button type="submit" name="search_patient" class="search-btn">
-                                        <i class="fas fa-search"></i> Rechercher
+                                        <i class="fas fa-search"></i> Search
                                     </button>
                                 </form>
                                 
-                                <?php if(isset($searchResults) && !empty($searchResults)): ?>
+                                <?php if (isset($searchResults) && !empty($searchResults)): ?>
                                 <div class="search-results" id="searchResults" style="display: block;">
                                     <?php foreach($searchResults as $patient): ?>
                                         <div class="search-result-item">
@@ -931,20 +931,20 @@ if(isset($_POST['select_patient'])) {
                                                 <div>
                                                     <strong><?php echo htmlspecialchars($patient['pname']); ?></strong>
                                                     <div style="font-size: 13px; color: #666;">
-                                                        <?php echo htmlspecialchars($patient['pemail']); ?> | <?php echo isset($patient['tel']) ? htmlspecialchars($patient['tel']) : 'Non renseigné'; ?>
+                                                        <?php echo htmlspecialchars($patient['pemail']); ?> | <?php echo isset($patient['ptel']) ? htmlspecialchars($patient['ptel']) : 'Not provided'; ?>
                                                     </div>
                                                 </div>
                                                 <input type="hidden" name="patient_id" value="<?php echo $patient['pid']; ?>">
                                                 <button type="submit" name="select_patient" class="btn btn-primary" style="padding: 8px 15px;">
-                                                    <i class="fas fa-folder-open"></i> Voir dossier
+                                                    <i class="fas fa-folder-open"></i> View Record
                                                 </button>
                                             </form>
                                         </div>
                                     <?php endforeach; ?>
                                 </div>
-                                <?php elseif(isset($_POST['search_patient'])): ?>
+                                <?php elseif (isset($_POST['search_patient'])): ?>
                                 <div class="search-results" id="searchResults" style="display: block;">
-                                    <div class="search-result-item">Aucun patient trouvé</div>
+                                    <div class="search-result-item">No patient found.</div>
                                 </div>
                                 <?php endif; ?>
                             </div>
@@ -952,7 +952,7 @@ if(isset($_POST['select_patient'])) {
                             <?php if($selectedPatient): ?>
                             <!-- Patient Header -->
                             <div id="patientHeader" class="patient-header" style="display: block;">
-                                <h2><i class="fas fa-user-injured"></i> Dossier Médical de <span id="patientName"><?php echo htmlspecialchars($selectedPatient['pname']); ?></span></h2>
+                                <h2><i class="fas fa-user-injured"></i> Medical Record for <span id="patientName"><?php echo htmlspecialchars($selectedPatient['pname']); ?></span></h2>
                                 <div class="patient-info">
                                     <div class="info-item">
                                         <i class="fas fa-envelope"></i>
@@ -960,7 +960,7 @@ if(isset($_POST['select_patient'])) {
                                     </div>
                                     <div class="info-item">
                                         <i class="fas fa-phone"></i>
-                                        <span id="patientPhone"><?php echo isset($selectedPatient['tel']) ? htmlspecialchars($selectedPatient['tel']) : 'Non renseigné'; ?></span>
+                                        <span id="patientPhone"><?php echo isset($selectedPatient['ptel']) ? htmlspecialchars($selectedPatient['ptel']) : 'Not provided'; ?></span>
                                     </div>
                                     <div class="info-item">
                                         <i class="fas fa-id-card"></i>
@@ -972,8 +972,8 @@ if(isset($_POST['select_patient'])) {
                             <!-- Tabs -->
                             <div id="tabsContainer" class="tabs" style="display: flex;">
                                 <div class="tab active" data-tab="prescriptions">Prescriptions</div>
-                                <div class="tab" data-tab="notes">Notes Médicales</div>
-                                <div class="tab" data-tab="appointments">Rendez-vous</div>
+                                <div class="tab" data-tab="notes">Medical Notes</div>
+                                <div class="tab" data-tab="appointments">Appointments</div>
                             </div>
                             
                             <!-- Prescriptions Tab -->
@@ -983,7 +983,7 @@ if(isset($_POST['select_patient'])) {
                                     
                                     <!-- Prescription Search -->
                                     <div class="prescription-search">
-                                        <input type="text" id="prescriptionSearch" class="prescription-search-input" placeholder="Rechercher dans les prescriptions..." onkeyup="filterPrescriptions()">
+                                        <input type="text" id="prescriptionSearch" class="prescription-search-input" placeholder="Search prescriptions..." onkeyup="filterPrescriptions()">
                                     </div>
                                     
                                     <div class="records-list" id="prescriptionsList">
@@ -1002,7 +1002,7 @@ if(isset($_POST['select_patient'])) {
                                             
                                             <?php foreach($groupedPrescriptions as $date => $prescriptions): ?>
                                                 <h4 style="margin: 20px 0 10px; color: var(--primary); border-bottom: 1px solid #eee; padding-bottom: 5px;">
-                                                    <?php echo date('d/m/Y', strtotime($date)); ?>
+                                                    <?php echo date('F j, Y', strtotime($date)); ?>
                                                 </h4>
                                                 
                                                 <?php foreach($prescriptions as $prescription): ?>
@@ -1018,11 +1018,11 @@ if(isset($_POST['select_patient'])) {
                                                                 <span><?php echo htmlspecialchars($prescription['dosage']); ?></span>
                                                             </div>
                                                             <div class="record-detail">
-                                                                <span class="detail-label">Fréquence:</span>
+                                                                <span class="detail-label">Frequency:</span>
                                                                 <span><?php echo htmlspecialchars($prescription['frequency']); ?></span>
                                                             </div>
                                                             <div class="record-detail">
-                                                                <span class="detail-label">Durée:</span>
+                                                                <span class="detail-label">Duration:</span>
                                                                 <span><?php echo htmlspecialchars($prescription['duration']); ?></span>
                                                             </div>
                                                             <?php if(!empty($prescription['instructions'])): ?>
@@ -1033,7 +1033,7 @@ if(isset($_POST['select_patient'])) {
                                                             <?php endif; ?>
                                                             <?php if(!empty($prescription['doctor_notes'])): ?>
                                                             <div class="record-detail">
-                                                                <span class="detail-label">Notes du médecin:</span>
+                                                                <span class="detail-label">Doctor's notes:</span>
                                                                 <span><?php echo nl2br(htmlspecialchars($prescription['doctor_notes'])); ?></span>
                                                             </div>
                                                             <?php endif; ?>
@@ -1042,11 +1042,11 @@ if(isset($_POST['select_patient'])) {
                                                         <div class="record-footer">
                                                             <div>
                                                                 <span class="status-badge status-<?php echo $prescription['status']; ?>">
-                                                                    <?php echo $prescription['status'] === 'active' ? 'Actif' : 'Terminé'; ?>
+                                                                    <?php echo $prescription['status'] === 'active' ? 'Active' : 'Completed'; ?>
                                                                 </span>
                                                             </div>
                                                             <div>
-                                                                Prescrit par Dr. <?php echo htmlspecialchars($prescription['docname']); ?>
+                                                                Prescribed by Dr. <?php echo htmlspecialchars($prescription['docname']); ?>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -1055,7 +1055,7 @@ if(isset($_POST['select_patient'])) {
                                         <?php else: ?>
                                             <div class="empty-state">
                                                 <i class="fas fa-prescription"></i>
-                                                <p>Aucune prescription enregistrée pour ce patient.</p>
+                                                <p>No prescriptions recorded for this patient.</p>
                                             </div>
                                         <?php endif; ?>
                                     </div>
@@ -1065,7 +1065,7 @@ if(isset($_POST['select_patient'])) {
                             <!-- Medical Notes Tab -->
                             <div class="tab-content" id="notes-tab">
                                 <div class="section-card">
-                                    <h3 class="section-title"><i class="fas fa-notes-medical"></i> Notes Médicales</h3>
+                                    <h3 class="section-title"><i class="fas fa-notes-medical"></i> Medical Notes</h3>
                                     
                                     <div class="records-list" id="notesList">
                                         <?php if (!empty($patientNotes)): ?>
@@ -1077,7 +1077,7 @@ if(isset($_POST['select_patient'])) {
                                                 switch($note['note_type']) {
                                                     case 'diagnosis':
                                                         $noteClass = 'note-type-diagnosis';
-                                                        $noteTypeText = 'Diagnostic';
+                                                        $noteTypeText = 'Diagnosis';
                                                         break;
                                                     case 'observation':
                                                         $noteClass = 'note-type-observation';
@@ -1085,11 +1085,11 @@ if(isset($_POST['select_patient'])) {
                                                         break;
                                                     case 'treatment':
                                                         $noteClass = 'note-type-treatment';
-                                                        $noteTypeText = 'Traitement';
+                                                        $noteTypeText = 'Treatment';
                                                         break;
                                                     case 'follow_up':
                                                         $noteClass = 'note-type-follow_up';
-                                                        $noteTypeText = 'Suivi';
+                                                        $noteTypeText = 'Follow-up';
                                                         break;
                                                     default:
                                                         $noteClass = 'note-type-observation';
@@ -1101,7 +1101,7 @@ if(isset($_POST['select_patient'])) {
                                                     <div class="record-header">
                                                         <div>
                                                             <span class="note-type-badge <?php echo $noteClass; ?>"><?php echo $noteTypeText; ?></span>
-                                                            <span class="record-title">Note Médicale</span>
+                                                            <span class="record-title">Medical Note</span>
                                                         </div>
                                                         <span class="record-date"><?php echo date('d/m/Y', strtotime($note['created_at'])); ?></span>
                                                     </div>
@@ -1111,14 +1111,14 @@ if(isset($_POST['select_patient'])) {
                                                     </div>
                                                     
                                                     <div class="record-footer">
-                                                        <span>Ajoutée par Dr. <?php echo htmlspecialchars($note['docname']); ?></span>
+                                                        <span>Added by: Dr. <?php echo htmlspecialchars($note['docname']); ?></span>
                                                     </div>
                                                 </div>
                                             <?php endforeach; ?>
                                         <?php else: ?>
                                             <div class="empty-state">
                                                 <i class="fas fa-notes-medical"></i>
-                                                <p>Aucune note médicale enregistrée pour ce patient.</p>
+                                                <p>No medical notes recorded for this patient.</p>
                                             </div>
                                         <?php endif; ?>
                                     </div>
@@ -1128,26 +1128,26 @@ if(isset($_POST['select_patient'])) {
                             <!-- Appointments Tab -->
                             <div class="tab-content" id="appointments-tab">
                                 <div class="section-card">
-                                    <h3 class="section-title"><i class="fas fa-calendar-check"></i> Historique des Rendez-vous</h3>
+                                    <h3 class="section-title"><i class="fas fa-calendar-check"></i> Appointment History</h3>
                                     
                                     <div class="records-list" id="appointmentsList">
                                         <?php if (!empty($patientAppointments)): ?>
                                             <?php foreach($patientAppointments as $appointment): ?>
                                                 <div class="record-item">
                                                     <div class="record-header">
-                                                        <span class="record-title">Rendez-vous</span>
-                                                        <span class="record-date"><?php echo date('d/m/Y', strtotime($appointment['appodate'])); ?> <?php echo substr($appointment['appotime'], 0, 5); ?></span>
+                                                        <span class="record-title">Appointment</span>
+                                                        <span class="record-date"><?php echo date('d/m/Y', strtotime($appointment['appodate'])); ?> <?php echo substr($appointment['start_time'], 0, 5); ?></span>
                                                     </div>
                                                     
                                                     <div class="record-details">
                                                         <div class="record-detail">
-                                                            <span class="detail-label">Statut:</span>
+                                                            <span class="detail-label">Status:</span>
                                                             <span>
                                                                 <?php 
-                                                                switch($appointment['status']) {
-                                                                    case 'Complete': echo 'Terminé'; break;
-                                                                    case 'Pending': echo 'En attente'; break;
-                                                                    case 'Cancelled': echo 'Annulé'; break;
+                                                                switch(strtolower($appointment['status'])) {
+                                                                    case 'completed': echo 'Completed'; break;
+                                                                    case 'scheduled': echo 'Scheduled'; break;
+                                                                    case 'cancelled': echo 'Cancelled'; break;
                                                                     default: echo $appointment['status'];
                                                                 }
                                                                 ?>
@@ -1155,21 +1155,21 @@ if(isset($_POST['select_patient'])) {
                                                         </div>
                                                         <?php if(!empty($appointment['title'])): ?>
                                                         <div class="record-detail">
-                                                            <span class="detail-label">Séance:</span>
+                                                            <span class="detail-label">Session:</span>
                                                             <span><?php echo htmlspecialchars($appointment['title']); ?></span>
                                                         </div>
                                                         <?php endif; ?>
                                                     </div>
                                                     
                                                     <div class="record-footer">
-                                                        <span>Médecin: Dr. <?php echo htmlspecialchars($appointment['docname']); ?></span>
+                                                        <span>With Dr. <?php echo htmlspecialchars($appointment['docname']); ?></span>
                                                     </div>
                                                 </div>
                                             <?php endforeach; ?>
                                         <?php else: ?>
                                             <div class="empty-state">
                                                 <i class="fas fa-calendar-check"></i>
-                                                <p>Aucun rendez-vous enregistré pour ce patient.</p>
+                                                <p>No appointments recorded for this patient.</p>
                                             </div>
                                         <?php endif; ?>
                                     </div>
@@ -1179,18 +1179,18 @@ if(isset($_POST['select_patient'])) {
                             <!-- Action Buttons -->
                             <div class="action-buttons">
                                 <a href="create_prescription.php?patient_id=<?php echo $selectedPatient['pid']; ?>" class="btn btn-primary">
-                                    <i class="fas fa-prescription"></i> Nouvelle Prescription
+                                    <i class="fas fa-prescription"></i> New Prescription
                                 </a>
                                 <button class="btn btn-secondary" onclick="window.print()">
-                                    <i class="fas fa-print"></i> Imprimer
+                                    <i class="fas fa-print"></i> Print
                                 </button>
                             </div>
                             <?php else: ?>
                             <!-- No Patient Selected -->
                             <div class="no-patient-selected">
                                 <i class="fas fa-folder-open"></i>
-                                <h3>Sélectionnez un patient pour voir son dossier médical</h3>
-                                <p>Utilisez la barre de recherche ci-dessus pour trouver un patient.</p>
+                                <h3>Select a patient to view their medical record</h3>
+                                <p>Use the search bar above to find a patient.</p>
                             </div>
                             <?php endif; ?>
                         </div>
@@ -1238,7 +1238,7 @@ if(isset($_POST['select_patient'])) {
                 // Add loading indicator
                 const button = this.querySelector('button[type="submit"]');
                 const originalText = button.innerHTML;
-                button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Chargement...';
+                button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
                 button.disabled = true;
                 
                 // The form will submit normally

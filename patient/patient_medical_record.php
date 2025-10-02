@@ -630,7 +630,7 @@ if($notes_result && $notes_result->num_rows > 0) {
                             </tr>
                             <tr>
                                 <td colspan="2">
-                                    <a href="../logout.php"><button class="logout-btn btn"><i class="fas fa-sign-out-alt"></i> <span>Se déconnecter</span></button></a>
+                                    <a href="../logout.php"><button class="logout-btn btn"><i class="fas fa-sign-out-alt"></i> <span>Log out</span></button></a>
                                 </td>
                             </tr>
                         </table>
@@ -640,7 +640,7 @@ if($notes_result && $notes_result->num_rows > 0) {
                     <td class="menu-btn">
                         <a href="index.php" class="non-style-link-menu">
                             <i class="fas fa-home"></i>
-                            <p class="menu-text">Accueil</p>
+                            <p class="menu-text">Home</p>
                         </a>
                     </td>
                 </tr>
@@ -648,7 +648,7 @@ if($notes_result && $notes_result->num_rows > 0) {
                     <td class="menu-btn">
                         <a href="doctors.php" class="non-style-link-menu">
                             <i class="fas fa-user-md"></i>
-                            <p class="menu-text">Tous les médecins</p>
+                            <p class="menu-text">All Doctors</p>
                         </a>
                     </td>
                 </tr>
@@ -656,7 +656,7 @@ if($notes_result && $notes_result->num_rows > 0) {
                     <td class="menu-btn">
                         <a href="schedule.php" class="non-style-link-menu">
                             <i class="fas fa-calendar"></i>
-                            <p class="menu-text">Séances programmées</p>
+                            <p class="menu-text">Scheduled Sessions</p>
                         </a>
                     </td>
                 </tr>
@@ -664,7 +664,7 @@ if($notes_result && $notes_result->num_rows > 0) {
                     <td class="menu-btn">
                         <a href="appointment.php" class="non-style-link-menu">
                             <i class="fas fa-calendar-check"></i>
-                            <p class="menu-text">Mes réservations</p>
+                            <p class="menu-text">My Bookings</p>
                         </a>
                     </td>
                 </tr>
@@ -672,7 +672,7 @@ if($notes_result && $notes_result->num_rows > 0) {
                     <td class="menu-btn menu-active">
                         <a href="patient_medical_record.php" class="non-style-link-menu">
                             <i class="fas fa-file-medical"></i>
-                            <p class="menu-text">Dossier Médical</p>
+                            <p class="menu-text">Medical Record</p>
                         </a>
                     </td>
                 </tr>
@@ -680,7 +680,7 @@ if($notes_result && $notes_result->num_rows > 0) {
                     <td class="menu-btn">
                         <a href="settings.php" class="non-style-link-menu">
                             <i class="fas fa-cog"></i>
-                            <p class="menu-text">Paramètres</p>
+                            <p class="menu-text">Settings</p>
                         </a>
                     </td>
                 </tr>
@@ -691,10 +691,10 @@ if($notes_result && $notes_result->num_rows > 0) {
             <table border="0" width="100%" style="border-spacing: 0;margin:0;padding:0;">
                 <tr>
                     <td colspan="1" class="nav-bar">
-                        <p><i class="fas fa-file-medical"></i> Dossier Médical</p>
+                        <p><i class="fas fa-file-medical"></i> Medical Record</p>
                         <div class="date-display">
                             <p style="font-size: 14px;color: var(--gray-600);padding: 0;margin: 0;text-align: right;">
-                                Date du jour
+                                Today's Date
                             </p>
                             <p class="heading-sub12" style="padding: 0;margin: 0;">
                                 <?php echo date('d/m/Y'); ?>
@@ -711,7 +711,7 @@ if($notes_result && $notes_result->num_rows > 0) {
                         <div class="medical-container">
                             <!-- Patient Header -->
                             <div class="patient-header">
-                                <h2><i class="fas fa-user-injured"></i> Dossier Médical de <?php echo $username; ?></h2>
+                                <h2><i class="fas fa-user-injured"></i> Medical Record for <?php echo $username; ?></h2>
                                 <div class="patient-info">
                                     <div class="info-item">
                                         <i class="fas fa-envelope"></i>
@@ -743,11 +743,11 @@ if($notes_result && $notes_result->num_rows > 0) {
                                                         <span><?php echo htmlspecialchars($prescription['dosage']); ?></span>
                                                     </div>
                                                     <div class="record-detail">
-                                                        <span class="detail-label">Fréquence:</span>
+                                                        <span class="detail-label">Frequency:</span>
                                                         <span><?php echo htmlspecialchars($prescription['frequency']); ?></span>
                                                     </div>
                                                     <div class="record-detail">
-                                                        <span class="detail-label">Durée:</span>
+                                                        <span class="detail-label">Duration:</span>
                                                         <span><?php echo htmlspecialchars($prescription['duration']); ?></span>
                                                     </div>
                                                     <div class="record-detail">
@@ -759,11 +759,11 @@ if($notes_result && $notes_result->num_rows > 0) {
                                                 <div class="record-footer">
                                                     <div>
                                                         <span class="status-badge status-<?php echo $prescription['status']; ?>">
-                                                            <?php echo $prescription['status'] === 'active' ? 'Actif' : 'Terminé'; ?>
+                                                            <?php echo $prescription['status'] === 'active' ? 'Active' : 'Completed'; ?>
                                                         </span>
                                                     </div>
                                                     <div>
-                                                        Prescrit par Dr. <?php echo htmlspecialchars($prescription['docname']); ?>
+                                                        Prescribed by Dr. <?php echo htmlspecialchars($prescription['docname']); ?>
                                                     </div>
                                                 </div>
                                             </div>
@@ -771,7 +771,7 @@ if($notes_result && $notes_result->num_rows > 0) {
                                     <?php else: ?>
                                         <div class="empty-state">
                                             <i class="fas fa-prescription"></i>
-                                            <p>Aucune prescription enregistrée.</p>
+                                            <p>No prescriptions recorded.</p>
                                         </div>
                                     <?php endif; ?>
                                 </div>
@@ -789,16 +789,16 @@ if($notes_result && $notes_result->num_rows > 0) {
                                                     <div>
                                                         <span class="note-type-badge note-type-<?php echo $note['note_type']; ?>">
                                                             <?php 
-                                                            switch($note['note_type']) {
-                                                                case 'diagnosis': echo 'Diagnostic'; break;
-                                                                case 'observation': echo 'Observation'; break;
-                                                                case 'treatment': echo 'Traitement'; break;
-                                                                case 'follow_up': echo 'Suivi'; break;
-                                                                default: echo $note['note_type'];
-                                                            }
+                                                                switch($note['note_type']) {
+                                                                    case 'diagnosis': echo 'Diagnosis'; break;
+                                                                    case 'observation': echo 'Observation'; break;
+                                                                    case 'treatment': echo 'Treatment'; break;
+                                                                    case 'follow_up': echo 'Follow-up'; break;
+                                                                    default: echo ucfirst(str_replace('_', ' ', $note['note_type']));
+                                                                }
                                                             ?>
                                                         </span>
-                                                        <span class="record-title">Note Médicale</span>
+                                                        <span class="record-title">Medical Note</span>
                                                     </div>
                                                     <span class="record-date"><?php echo date('d/m/Y', strtotime($note['created_at'])); ?></span>
                                                 </div>
@@ -808,14 +808,14 @@ if($notes_result && $notes_result->num_rows > 0) {
                                                 </div>
                                                 
                                                 <div class="record-footer">
-                                                    <span>Ajoutée par Dr. <?php echo htmlspecialchars($note['docname']); ?></span>
+                                                    <span>Added by Dr. <?php echo htmlspecialchars($note['docname']); ?></span>
                                                 </div>
                                             </div>
                                         <?php endforeach; ?>
                                     <?php else: ?>
                                         <div class="empty-state">
                                             <i class="fas fa-notes-medical"></i>
-                                            <p>Aucune note médicale enregistrée.</p>
+                                            <p>No medical notes recorded.</p>
                                         </div>
                                     <?php endif; ?>
                                 </div>
